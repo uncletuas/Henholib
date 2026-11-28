@@ -22,9 +22,17 @@ import threading
 from config import settings
 
 SAMPLE_RATE = 24000
-# Half a second of silence between sentences, as the model card does it.
-_PAUSE = [453] * 38
-_WORDS_PER_CHUNK = 25
+# A real, short silence between sentences (added to the waveform, not as pause
+# codes), so a sentence join sounds like a natural breath.
+_GAP_SECONDS = 0.25
+# Each decoded chunk is tapered this much at both edges before the chunks are
+# joined. Chunks come from separate generate() calls, so their waveforms do not
+# meet at zero at the seam; without the taper that jump in amplitude is a click,
+# which is what made the reply crackle and sound broken mid-sentence.
+_EDGE_FADE_SECONDS = 0.012
+# Only a sentence longer than this is split; shorter sentences are voiced whole
+# so their prosody never breaks partway through.
+_WORDS_PER_CHUNK = 32
 
 # The voices each language was trained with. A voice from the wrong language is
 # the usual cause of speech that sounds nothing like the text.
@@ -67,18 +75,20 @@ def load() -> None:
         tok.pad_token = tok.eos_token
 
 
-def _chunks(text: str) -> list[str]:
-    """Sentences, each split further if longer than the model handles well."""
-    out: list[str] = []
-    for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
-        words = sentence.strip().rstrip(".!?").split()
-        if not words:
-            continue
-        parts = max(1, math.ceil(len(words) / _WORDS_PER_CHUNK))
-        size = math.ceil(len(words) / parts)
-        out.append(".")
-        out.extend(" ".join(words[i : i + size]) for i in range(0, len(words), size))
-    return out
+def _sentences(text: str) -> list[str]:
+    """Split the reply into sentences on end punctuation."""
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
+
+
+def _parts(sentence: str) -> list[str]:
+    """One sentence, split into near-equal word runs only if it is long enough
+    that the model would otherwise wander. A short sentence stays whole."""
+    words = sentence.split()
+    if len(words) <= _WORDS_PER_CHUNK:
+        return [sentence] if words else []
+    count = max(1, math.ceil(len(words) / _WORDS_PER_CHUNK))
+    size = math.ceil(len(words) / count)
+    return [" ".join(words[i : i + size]) for i in range(0, len(words), size)]
 
 
 def _spoken_part(text: str) -> str:
@@ -127,8 +137,18 @@ def synthesize(text: str, language: str = "en", voice: str | None = None) -> tup
     import torch  # type: ignore
 
     load()
-    chunks = _chunks(spoken)
-    texts = [c for c in chunks if c != "."]
+    # Flatten every sentence's parts into one list for generation, but remember
+    # which parts belong to which sentence so silence goes only between sentences.
+    texts: list[str] = []
+    bounds: list[tuple[int, int]] = []
+    for sentence in _sentences(spoken):
+        parts = _parts(sentence)
+        if not parts:
+            continue
+        bounds.append((len(texts), len(texts) + len(parts)))
+        texts.extend(parts)
+    if not texts:
+        raise TTSError("no text to speak")
     try:
         with _lock, torch.inference_mode():
             try:
@@ -136,14 +156,57 @@ def synthesize(text: str, language: str = "en", voice: str | None = None) -> tup
             except Exception as exc:
                 log.warning("batched synthesis failed (%s); voicing one sentence at a time", exc)
                 per_chunk = [_generate_one(t, lang, speaker) for t in texts]
-            codes: list[int] = []
-            remaining = iter(per_chunk)
-            for chunk in chunks:
-                codes.extend(_PAUSE if chunk == "." else next(remaining))
-            audio = _audio_tokenizer.get_audio(codes)
+            # Decode each chunk to its own waveform. Joining the waveforms with a
+            # short edge taper and real silence (below) is what keeps the reply
+            # smooth; concatenating the codes across separate generate() calls and
+            # decoding them in one pass left a click at every seam.
+            segments = [_decode(c) for c in per_chunk]
     except Exception as exc:  # the caller falls back to captions
         raise TTSError(f"synthesis failed: {exc}") from exc
-    return _wav(audio.squeeze().float().numpy(), SAMPLE_RATE), speaker
+    return _wav(_stitch(segments, bounds), SAMPLE_RATE), speaker
+
+
+def _decode(codes: list[int]):
+    """Audio codes -> a 1-D float32 waveform."""
+    import numpy as np  # type: ignore
+
+    audio = _audio_tokenizer.get_audio(codes)
+    return np.asarray(audio.squeeze().float().cpu().numpy(), dtype="float32").reshape(-1)
+
+
+def _fade_edges(seg, n: int):
+    """Taper a segment to zero over its first and last n samples, so it joins the
+    next segment without a step in amplitude (the source of the crackle)."""
+    import numpy as np  # type: ignore
+
+    n = min(n, seg.size // 2)
+    if n <= 0:
+        return seg
+    ramp = np.linspace(0.0, 1.0, n, dtype="float32")
+    seg = seg.copy()
+    seg[:n] *= ramp
+    seg[-n:] *= ramp[::-1]
+    return seg
+
+
+def _stitch(segments: list, bounds: list[tuple[int, int]]):
+    """Join the decoded chunks: tapered edges everywhere, real silence between
+    sentences, and nothing inserted between parts of the same sentence."""
+    import numpy as np  # type: ignore
+
+    fade = int(SAMPLE_RATE * _EDGE_FADE_SECONDS)
+    gap = np.zeros(max(1, int(SAMPLE_RATE * _GAP_SECONDS)), dtype="float32")
+    pieces: list = []
+    for si, (lo, hi) in enumerate(bounds):
+        if si and pieces:
+            pieces.append(gap)
+        for idx in range(lo, hi):
+            seg = _fade_edges(segments[idx], fade)
+            if seg.size:
+                pieces.append(seg)
+    if not pieces:
+        return np.zeros(1, dtype="float32")
+    return np.concatenate(pieces)
 
 
 _GEN = dict(temperature=0.1, repetition_penalty=1.1, max_length=4000)
