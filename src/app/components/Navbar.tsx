@@ -12,6 +12,7 @@ const APP_SIGN_IN = "/portal/login";
 
 const links = [
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Insights", href: "/insights" },
   { label: "Contribute", href: "/contribute" },
   { label: "Contact", href: "/contact" },

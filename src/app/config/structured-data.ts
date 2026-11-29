@@ -114,6 +114,44 @@ export function softwareApplicationLd(input: {
   };
 }
 
+/**
+ * The services page, as a list of what we offer.
+ *
+ * An ItemList of Service nodes rather than one Service with nine names in the
+ * description: that is what lets a specific service be the thing Google matches
+ * on, which is the whole point of listing them separately on the page too.
+ */
+export function serviceCatalogLd(input: {
+  path: string;
+  name: string;
+  description: string;
+  services: Array<{ name: string; description: string; id: string }>;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: input.name,
+    description: input.description,
+    url: `${SITE_URL}${input.path}`,
+    itemListElement: input.services.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: s.name,
+        description: s.description,
+        url: `${SITE_URL}${input.path}#${s.id}`,
+        serviceType: s.name,
+        provider: { "@type": "Organization", name: "Loopital", url: SITE_URL },
+        areaServed: [
+          { "@type": "Country", name: "Nigeria" },
+          { "@type": "Place", name: "Worldwide" },
+        ],
+      },
+    })),
+  };
+}
+
 /** Person schema for a profile page (e.g. the founder). */
 export function personLd(input: {
   name: string;

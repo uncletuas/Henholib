@@ -40,14 +40,24 @@ Two rules learned the hard way when picking replacements:
 | `care-ward.jpg` | Henholib split |
 | `clinic-team.jpg` | HMS7 hero |
 | `ward-visit.jpg` | HMS7 split |
-| `school-students.jpg` | Beacon hero, product card |
+| `school-students.jpg` | Beacon hero and services card |
 | `school-study.jpg` | Beacon split |
-| `tower-lagos.jpg` | Modus hero, product card |
+| `tower-lagos.jpg` | Modus hero and services card |
 | `facility-engineer.jpg` | Modus split, Insights |
 | `mother-child.jpg` `doctor-tablet.jpg` `office-meeting.jpg` | product cards |
-| `office-focus.jpg` | Careers, Insights |
+| `team-lagos.jpg` | Services hero (Pexels 30677719) |
+| `engineer-code.jpg` | Services, the "things we build" band (Pexels 19805876) |
+| `game-player.jpg` | Services, the "things we build" band (Pexels 9072274) |
+| `analyst-charts.jpg` | Services, the "things we make sense of" band (Pexels 7876450) |
+| `office-focus.jpg` | Services, Careers, Insights |
 | `lagos-skyline.jpg` | About, Insights |
 | `doctor-portrait.jpg` `support-desk.jpg` | Insights |
+
+A server-room frame was rejected for the services page for exactly the first
+rule: APC, HP, Intel and Emulex were all legible on the racks. That band is
+typographic instead. The one liberty taken is the Apple mark on the laptop lid
+in `team-lagos.jpg`: a device maker on a laptop does not read as a client the
+way a named hospital would, but swap the frame if you disagree.
 
 ## Video
 

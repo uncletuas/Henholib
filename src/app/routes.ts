@@ -3,6 +3,9 @@ import { RootLayout } from "./layouts/RootLayout";
 import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ContributePage } from "./pages/ContributePage";
+import { ServicesPage } from "./pages/ServicesPage";
+import { BeaconPage } from "./pages/services/BeaconPage";
+import { ModusPage } from "./pages/services/ModusPage";
 import { RefundPolicyPage } from "./pages/RefundPolicyPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
 import { InsightsPage } from "./pages/InsightsPage";
@@ -30,7 +33,16 @@ export const router = createBrowserRouter([
     children: [
       { index: true, loader: toApp("/") },
       { path: "about", Component: AboutPage },
+      { path: "services", Component: ServicesPage },
+      { path: "services/beacon", Component: BeaconPage },
+      { path: "services/modus", Component: ModusPage },
       // The old product pages are gone; anyone arriving on one lands in the app.
+      // Beacon and Modus are the exception: they live on under /services now,
+      // so their old URLs redirect rather than dumping the visitor at the app.
+      { path: "products/beacon", loader: () => redirect("/services/beacon") },
+      { path: "products/edm73", loader: () => redirect("/services/beacon") },
+      { path: "products/modus", loader: () => redirect("/services/modus") },
+      { path: "products/fms13", loader: () => redirect("/services/modus") },
       { path: "products", loader: toApp("/") },
       { path: "products/*", loader: toApp("/") },
       { path: "contact", Component: ContactPage },

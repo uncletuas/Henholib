@@ -1,11 +1,42 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { colors } from "../lib/brand";
 import type { FormEvent } from "react";
 import { motion } from "motion/react";
 import { contactApi } from "../lib/api";
 
+/** The topics the form offers, and the values ?topic= can name. */
+const SUBJECTS = [
+  "New project enquiry",
+  "Beacon demo",
+  "Modus early access",
+  "Product inquiry",
+  "Partnership opportunity",
+  "Support request",
+  "Careers",
+  "Other",
+];
+
+/** Short slugs other pages can link with, e.g. /contact?topic=beacon. */
+const TOPIC_SLUGS: Record<string, string> = {
+  project: "New project enquiry",
+  services: "New project enquiry",
+  beacon: "Beacon demo",
+  modus: "Modus early access",
+  support: "Support request",
+  partnership: "Partnership opportunity",
+  careers: "Careers",
+};
+
 export function ContactPage() {
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  // A link from the services or platform pages can say what it is about, so
+  // the person does not arrive at an empty form and have to classify
+  // themselves. Anything unrecognised is ignored rather than trusted into the
+  // field, since this value ends up in an email we send ourselves.
+  const [params] = useSearchParams();
+  const presetSubject = TOPIC_SLUGS[(params.get("topic") ?? "").toLowerCase()] ?? "";
+
+  const [form, setForm] = useState({ name: "", email: "", subject: presetSubject, message: "" });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -121,11 +152,9 @@ export function ContactPage() {
                         <label style={{ fontSize: "13px", fontWeight: 500, color: colors.textSecondary }}>Subject</label>
                         <select value={form.subject} onChange={e => setForm(p => ({ ...p, subject: e.target.value }))} style={{ ...inputStyle, cursor: "pointer" }}>
                           <option value="">Select a topic…</option>
-                          <option>Product inquiry</option>
-                          <option>Partnership opportunity</option>
-                          <option>Support request</option>
-                          <option>Careers</option>
-                          <option>Other</option>
+                          {SUBJECTS.map((sub) => (
+                            <option key={sub}>{sub}</option>
+                          ))}
                         </select>
                       </div>
                       <div className="flex flex-col gap-1.5">

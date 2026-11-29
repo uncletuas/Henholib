@@ -14,6 +14,14 @@ const columns: { title: string; links: FooterLink[] }[] = [
     ],
   },
   {
+    title: "Services",
+    links: [
+      { label: "What we build", href: "/services" },
+      { label: "Beacon, for schools", href: "/services/beacon" },
+      { label: "Modus, for facilities", href: "/services/modus" },
+    ],
+  },
+  {
     title: "Company",
     links: [
       { label: "About Loopital", href: "/about" },
@@ -35,7 +43,7 @@ export function Footer() {
   return (
     <footer style={{ background: "#06080F", color: "#F9FAFB" }}>
       <div className="max-w-7xl mx-auto px-6 pt-24 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
           <div>
             <span className="flex items-center gap-2 mb-5">
               <ImageWithFallback src={loopitalMark} alt="" className="h-8 w-8 object-contain" />

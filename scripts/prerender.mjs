@@ -133,7 +133,11 @@ async function main() {
   let count = 0;
   for (const [path, seo] of Object.entries(pageSeo)) {
     if (path === '/') continue; // the app's page, not ours
-    await writeFile(join(PAGES, `${path.replace(/^\//, '')}.html`), render(template, path, seo), 'utf8');
+    // A nested route (/services/beacon) writes to a nested file, so its
+    // directory has to exist before the write.
+    const file = join(PAGES, `${path.replace(/^\//, '')}.html`);
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, render(template, path, seo), 'utf8');
     count++;
   }
 

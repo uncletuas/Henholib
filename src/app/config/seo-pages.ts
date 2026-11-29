@@ -2,7 +2,8 @@
 // rendered once in RootLayout. The site root belongs to the Loopital app, which
 // carries its own metadata. Unknown paths (404s) default to noindex.
 
-import { organizationLd, breadcrumbLd, personLd } from "./structured-data";
+import { organizationLd, breadcrumbLd, personLd, faqLd, serviceCatalogLd, softwareApplicationLd } from "./structured-data";
+import { services, servicesFaq, platformById } from "./services";
 import { FOUNDER_IMAGE, FOUNDER_SOCIALS } from "./site";
 
 export interface PageSeo {
@@ -14,6 +15,9 @@ export interface PageSeo {
   image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
+
+const beacon = platformById("beacon");
+const modus = platformById("modus");
 
 export const pageSeo: Record<string, PageSeo> = {
   "/refund-policy": {
@@ -37,6 +41,66 @@ export const pageSeo: Record<string, PageSeo> = {
       { name: "Home", path: "/" },
       { name: "Contribute", path: "/contribute" },
     ]),
+  },
+  "/services": {
+    title: "Loopital Services, Software, AI and Data Teams for Hire",
+    description:
+      "Loopital builds mobile and desktop apps, games, websites, data and business intelligence systems, artificial intelligence and agentic automation for organisations in any industry.",
+    image: "/media/office-focus.jpg",
+    jsonLd: [
+      serviceCatalogLd({
+        path: "/services",
+        name: "Loopital Services",
+        description:
+          "Software, data and artificial intelligence services built by the team behind the Loopital health platform.",
+        services: services.map((s) => ({ id: s.id, name: s.name, description: s.summary })),
+      }),
+      faqLd(servicesFaq),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+      ]),
+    ],
+  },
+  "/services/beacon": {
+    title: "Beacon, School and Education Management Software",
+    description:
+      "Beacon runs admissions, students, staff, timetables, grades, fees and parent communication for schools, colleges and training institutions, in one platform.",
+    image: beacon.heroImage,
+    jsonLd: [
+      softwareApplicationLd({
+        name: "Beacon",
+        category: "BusinessApplication",
+        description: beacon.description,
+        path: "/services/beacon",
+      }),
+      faqLd(beacon.faq),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: "Beacon", path: "/services/beacon" },
+      ]),
+    ],
+  },
+  "/services/modus": {
+    title: "Modus, Facility and Maintenance Management Software",
+    description:
+      "Modus runs assets, maintenance, work orders, service requests, vendors and compliance across every building and site you operate, from one platform.",
+    image: modus.heroImage,
+    jsonLd: [
+      softwareApplicationLd({
+        name: "Modus",
+        category: "BusinessApplication",
+        description: modus.description,
+        path: "/services/modus",
+      }),
+      faqLd(modus.faq),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: "Modus", path: "/services/modus" },
+      ]),
+    ],
   },
   "/about": {
     title: "About Loopital, Health Technology Built in Nigeria",
