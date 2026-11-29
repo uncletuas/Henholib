@@ -86,7 +86,8 @@ function render(template, path, seo) {
   let html = template;
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
   html = setTag(html, /<meta\s+name="description"[^>]*>/, `<meta name="description" content="${esc(seo.description)}" />`);
-  html = setTag(html, /<meta\s+name="robots"[^>]*>/, `<meta name="robots" content="${seo.noindex ? 'noindex, follow' : 'index, follow'}" />`);
+  const robots = `${seo.noindex ? 'noindex' : 'index'}, ${seo.nofollow ? 'nofollow' : 'follow'}`;
+  html = setTag(html, /<meta\s+name="robots"[^>]*>/, `<meta name="robots" content="${robots}" />`);
   html = setTag(html, /<link\s+rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
 
   html = setTag(html, /<meta\s+property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}" />`);

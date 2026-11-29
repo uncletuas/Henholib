@@ -10,6 +10,12 @@ export interface PageSeo {
   title: string;
   description: string;
   noindex?: boolean;
+  /**
+   * Also tell crawlers not to follow the links out of this page. Only worth
+   * setting on a page that is deliberately off the site: a noindex page still
+   * passes crawl signals through its links unless you say otherwise.
+   */
+  nofollow?: boolean;
   type?: "website" | "article";
   /** Optional per-page OG/Twitter image (absolute or site-relative). */
   image?: string;
@@ -29,18 +35,19 @@ export const pageSeo: Record<string, PageSeo> = {
       { name: "Refund Policy", path: "/refund-policy" },
     ]),
   },
-  // The research questionnaire. Reachable by link, kept out of search: it is a form we
-  // send people to, not a page anyone should land on from Google.
+  // The research questionnaire, and deliberately not part of the site any more.
+  // It is a form we send named people to by link, never a page anyone should
+  // land on from a search or find in the menu, so: no nav or footer link, no
+  // breadcrumb (a BreadcrumbList is a request to be shown in results, which is
+  // the opposite of what this page wants), noindex and nofollow, and a
+  // Disallow in robots.txt.
   "/contribute": {
     noindex: true,
+    nofollow: true,
     title: "Help Us Build Loopital",
     description:
       "Tell us how you get healthcare today, or how your hospital runs. A few minutes of answers shape what Loopital becomes.",
     image: "/media/care-ward.jpg",
-    jsonLd: breadcrumbLd([
-      { name: "Home", path: "/" },
-      { name: "Contribute", path: "/contribute" },
-    ]),
   },
   "/services": {
     title: "Loopital Services, Software, AI and Data Teams for Hire",
@@ -53,7 +60,14 @@ export const pageSeo: Record<string, PageSeo> = {
         name: "Loopital Services",
         description:
           "Software, data and artificial intelligence services built by the team behind the Loopital health platform.",
-        services: services.map((s) => ({ id: s.id, name: s.name, description: s.summary })),
+        // The page itself now carries two lines per service rather than a
+        // paragraph. The structured data keeps both halves so the catalogue
+        // stays as descriptive to a crawler as it ever was.
+        services: services.map((s) => ({
+          id: s.id,
+          name: s.name,
+          description: `${s.summary} ${s.detail}`,
+        })),
       }),
       faqLd(servicesFaq),
       breadcrumbLd([

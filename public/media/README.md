@@ -40,15 +40,15 @@ Two rules learned the hard way when picking replacements:
 | `care-ward.jpg` | Henholib split |
 | `clinic-team.jpg` | HMS7 hero |
 | `ward-visit.jpg` | HMS7 split |
-| `school-students.jpg` | Beacon hero and services card |
+| `school-students.jpg` | Beacon hero and the Beacon band on Services |
 | `school-study.jpg` | Beacon split |
-| `tower-lagos.jpg` | Modus hero and services card |
+| `tower-lagos.jpg` | Modus hero and the Modus band on Services |
 | `facility-engineer.jpg` | Modus split, Insights |
 | `mother-child.jpg` `doctor-tablet.jpg` `office-meeting.jpg` | product cards |
 | `team-lagos.jpg` | Services hero (Pexels 30677719) |
-| `engineer-code.jpg` | Services, the "things we build" band (Pexels 19805876) |
-| `game-player.jpg` | Services, the "things we build" band (Pexels 9072274) |
-| `analyst-charts.jpg` | Services, the "things we make sense of" band (Pexels 7876450) |
+| `engineer-code.jpg` | Services, the "apps, sites and platforms" band (Pexels 19805876) |
+| `game-player.jpg` | Services, the "apps, sites and platforms" band (Pexels 9072274) |
+| `analyst-charts.jpg` | Services, the "data and business intelligence" band (Pexels 7876450) |
 | `office-focus.jpg` | Services, Careers, Insights |
 | `lagos-skyline.jpg` | About, Insights |
 | `doctor-portrait.jpg` `support-desk.jpg` | Insights |

@@ -7,8 +7,10 @@ interface SeoProps {
   description: string;
   /** Path beginning with "/", e.g. "/products". Used for the canonical URL. */
   path: string;
-  /** Keep this page out of search results (still followed). */
+  /** Keep this page out of search results. Links are still followed unless nofollow is set. */
   noindex?: boolean;
+  /** Also tell crawlers not to follow the links out of this page. */
+  nofollow?: boolean;
   /** Absolute or root-relative social image. */
   image?: string;
   /** og:type, "website" (default) or "article". */
@@ -44,7 +46,7 @@ function upsertLink(rel: string, href: string) {
  * Open Graph / Twitter tags, and JSON-LD on navigation. Google renders JS and
  * picks these up; pair with the static sitemap for crawl coverage.
  */
-export function Seo({ title, description, path, noindex, image, type = "website", jsonLd, includeBrand = true }: SeoProps) {
+export function Seo({ title, description, path, noindex, nofollow, image, type = "website", jsonLd, includeBrand = true }: SeoProps) {
   useEffect(() => {
     const fullTitle = includeBrand && !/loopital/i.test(title) ? `${title} | Loopital` : title;
     const url = `${SITE_URL}${path === "/" ? "/" : path.replace(/\/$/, "")}`;
@@ -52,7 +54,7 @@ export function Seo({ title, description, path, noindex, image, type = "website"
 
     document.title = fullTitle;
     upsertMeta("name", "description", description);
-    upsertMeta("name", "robots", noindex ? "noindex, follow" : "index, follow");
+    upsertMeta("name", "robots", `${noindex ? "noindex" : "index"}, ${nofollow ? "nofollow" : "follow"}`);
     upsertLink("canonical", url);
 
     upsertMeta("property", "og:type", type);
@@ -79,7 +81,7 @@ export function Seo({ title, description, path, noindex, image, type = "website"
         document.head.appendChild(script);
       }
     }
-  }, [title, description, path, noindex, image, type, jsonLd, includeBrand]);
+  }, [title, description, path, noindex, nofollow, image, type, jsonLd, includeBrand]);
 
   return null;
 }

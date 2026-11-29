@@ -5,125 +5,121 @@
 // footer and the structured data cannot drift apart. Copy lives here rather
 // than inline in the pages because it is the part that gets edited most, and
 // editing it should not mean reading JSX.
+//
+// Length is a constraint, not a style note. A stranger landing here is scanning
+// for the one thing they came for, and nine services each carrying a paragraph
+// is a wall they will not read. Every service gets a plain name, one line that
+// says what you get, and one sentence of substance. That is the whole budget.
+// Anything longer belongs on a page of its own, the way Beacon and Modus have.
 
 import { productAccent } from "../lib/brand";
 
-export type ServiceGroupId = "build" | "understand" | "automate";
+export type ServiceGroupId = "build" | "data" | "automate";
 
 export interface ServiceLine {
   id: string;
   /** Which of the three families this belongs to on the services page. */
   group: ServiceGroupId;
-  /** The name as a buyer would search for it. */
+  /** The name a buyer would search for, in plain words. */
   name: string;
-  /** One line, shown large. Says what you get, not what we do. */
+  /** One line, shown first. Says what you get, not what we do. */
   summary: string;
-  /** A short paragraph. Two or three sentences, no more. */
-  body: string;
-  /** Four concrete capabilities. These are what make the row scannable. */
-  capabilities: string[];
+  /** One sentence of substance. Not two. */
+  detail: string;
 }
 
 /**
- * The order matters: it runs from the work people recognise and ask for by
- * name down to the work they do not yet know to ask for. Someone scanning for
- * "mobile app" finds it first; by the time they reach agentic automation they
- * have read enough to know we are serious.
+ * Grouped by what the work is, then ordered inside each group by how often it
+ * is the reason somebody came.
+ *
+ * Game development sits last in its family rather than third because it is the
+ * most specialised thing here, and custom platforms sits just above it because
+ * it is the thing people describe rather than name.
  */
 export const services: ServiceLine[] = [
   {
     id: "mobile",
     group: "build",
-    name: "Mobile app development",
+    name: "Mobile apps",
     summary: "iOS and Android apps people keep on the home screen.",
-    body:
-      "Design, the app itself, the API behind it, store submission and the releases that follow. We ship our own apps to real users in Nigeria, so we build for the networks and the devices people actually have, not for a demo on office wifi.",
-    capabilities: ["iOS and Android", "Works on a weak connection", "Push and in-app messaging", "Store release and updates"],
+    detail:
+      "Design, the app, the API behind it, store release and the updates after, built for the networks and devices people actually have.",
+  },
+  {
+    id: "web",
+    group: "build",
+    name: "Websites and web apps",
+    summary: "Sites that load fast, get found and convert.",
+    detail:
+      "Marketing sites, online stores, portals and content platforms, with speed and search designed in from the first line rather than added at the end.",
   },
   {
     id: "desktop",
     group: "build",
-    name: "Desktop app development",
+    name: "Desktop apps",
     summary: "Software for the machine on the desk, not just the browser tab.",
-    body:
-      "Windows, macOS and Linux applications for work that does not belong in a tab: front desks, clinical workstations, point of sale, kiosks, and back office tools that need local files, printers or hardware.",
-    capabilities: ["Windows, macOS and Linux", "Printers and devices", "Works offline, syncs later", "Signed installers and auto update"],
+    detail:
+      "Windows, macOS and Linux tools for front desks, clinical workstations, point of sale and anything that needs local files, printers or hardware.",
+  },
+  {
+    // Not "platforms": the services page anchors its Beacon and Modus band at
+    // #platforms, and two elements cannot share an id.
+    id: "custom-platforms",
+    group: "build",
+    name: "Custom platforms and integrations",
+    summary: "One system where there were six spreadsheets.",
+    detail:
+      "Operational software built around how you actually work, connected to the payments, identity, messaging and government systems you already depend on.",
   },
   {
     id: "games",
     group: "build",
     name: "Game development",
     summary: "Playable, finished games for phone and desktop.",
-    body:
-      "Concept through to a shipped build: gameplay, art direction, audio, monetisation and the store listing. Mobile and desktop titles, and the branded games and training simulations organisations use to teach something that a slide deck cannot.",
-    capabilities: ["Mobile and desktop titles", "Gameplay, art and audio", "Branded games and simulations", "Store launch and live updates"],
-  },
-  {
-    id: "web",
-    group: "build",
-    name: "Website development",
-    summary: "Sites that load fast, get found, and convert.",
-    body:
-      "Marketing sites, online stores, portals and content platforms. Speed and search are designed in from the first line rather than added at the end, and your team gets a content setup they can run without calling us.",
-    capabilities: ["Marketing sites and stores", "Technical SEO from day one", "Content tools your team runs", "Analytics and conversion tracking"],
+    detail:
+      "Gameplay, art, audio and the store launch, including the branded games and training simulations that teach what a slide deck cannot.",
   },
   {
     id: "data",
-    group: "understand",
+    group: "data",
     name: "Data analysis",
     summary: "Turn what you already collect into answers.",
-    body:
-      "You are almost certainly sitting on the data that answers your hardest questions. We clean it, model it, and answer those questions properly, so the monthly number arrives on schedule instead of being rebuilt by hand the night before.",
-    capabilities: ["Cleaning and modelling", "Scheduled reporting", "Forecasting and segmentation", "Operational and cost analysis"],
+    detail:
+      "We clean it, model it and answer your hardest questions properly, so the monthly number arrives on schedule instead of being rebuilt by hand the night before.",
   },
   {
     id: "bi",
-    group: "understand",
+    group: "data",
     name: "Business intelligence and audits",
     summary: "Dashboards leadership trusts, and an honest look at what you run today.",
-    body:
-      "The audit comes first. We go through your systems, data and processes and tell you plainly what works, what it is costing you and what to fix first. Then the warehouse, the pipelines and the dashboards that put the whole business on one screen.",
-    capabilities: ["Technology and data audits", "Warehouse and pipelines", "Executive dashboards", "Metrics defined once, used everywhere"],
+    detail:
+      "The audit comes first and tells you plainly what to fix and what it is costing you, then comes the warehouse, the pipelines and the dashboards.",
   },
   {
     id: "ai",
     group: "automate",
     name: "Artificial intelligence systems",
     summary: "Intelligence built into the work, not bolted on beside it.",
-    body:
-      "Document understanding, speech, vision, and search across your own knowledge, tuned on your data and deployed where your data is allowed to live. We have taken these into production under real constraints, including Nigerian language speech and deployments that cannot depend on the internet.",
-    capabilities: ["Document and speech systems", "Search over your own knowledge", "Model tuning on your data", "On-premises and offline options"],
+    detail:
+      "Document understanding, speech, vision and search across your own knowledge, deployed where your data is allowed to live, including with no internet at all.",
   },
   {
     id: "agents",
     group: "automate",
     name: "Agentic automation",
     summary: "Software that does the work, not just the dashboard about it.",
-    body:
-      "Agents that carry out real steps of a process: answering the inbox, qualifying leads, preparing documents, reconciling records, moving data between systems that were never meant to talk. We run parts of our own company this way, so the limits we describe are ones we have hit ourselves.",
-    capabilities: ["Back office and inbox agents", "Connected to your systems", "Approval gates where they matter", "Full audit trail and monitoring"],
-  },
-  {
-    // Not "platforms": the services page anchors its Beacon and Modus band at
-    // #platforms, and two elements cannot share an id.
-    id: "custom-platforms",
-    group: "automate",
-    name: "Custom platforms and integrations",
-    summary: "One system where there were six spreadsheets.",
-    body:
-      "Operational platforms built around how you actually work, and the integration that connects what you already run: payments, identity, messaging, accounting, and partner or government APIs. Including the careful part, moving off the old system without losing anything.",
-    capabilities: ["Bespoke operational platforms", "Payments and identity", "Partner and government APIs", "Migration off legacy systems"],
+    detail:
+      "Agents that answer the inbox, qualify leads, prepare documents and reconcile records, with approval gates where they matter and a full audit trail.",
   },
 ];
 
 /**
  * The three families the services page is built around.
  *
- * Nine equal rows is a list; three families is an argument. It also matches how
- * the work actually arrives: people come wanting a thing built, or wanting to
- * understand what they already have, or wanting something to stop being done by
- * hand. Each band gets its own layout so the page has a rhythm rather than one
- * repeated card nine times.
+ * Nine equal rows is a list; three families is an argument. The names are
+ * deliberately plain nouns rather than the clever verb phrases that were here
+ * before: "Things we make sense of" reads well to somebody who already knows
+ * what we do, and means nothing to the stranger this page is for.
  */
 export interface ServiceGroup {
   id: ServiceGroupId;
@@ -142,29 +138,29 @@ export const serviceGroups: ServiceGroup[] = [
   {
     id: "build",
     index: "01",
-    title: "Things we build.",
+    title: "Apps, sites and platforms",
     body:
-      "Apps, sites and games, for the phone, the desktop and the browser. Shipped to a store or a server, then maintained like something people depend on, because they do.",
+      "Software with a face, for the phone, the desktop and the browser. Shipped to a store or a server, then maintained like something people depend on.",
     image: "/media/engineer-code.jpg",
     imageAlt: "A software engineer writing code at a two screen desk",
     secondImage: "/media/game-player.jpg",
     secondImageAlt: "A player at a lit keyboard during a game",
   },
   {
-    id: "understand",
+    id: "data",
     index: "02",
-    title: "Things we make sense of.",
+    title: "Data and business intelligence",
     body:
-      "You are already collecting the data that answers your hardest questions. This is the work of getting it clean, getting it in one place, and putting it in front of the people who decide things.",
+      "Getting the data you already collect clean, in one place, and in front of the people who decide things.",
     image: "/media/analyst-charts.jpg",
     imageAlt: "An analyst reviewing performance charts in an office",
   },
   {
     id: "automate",
     index: "03",
-    title: "Things we make run themselves.",
+    title: "AI and automation",
     body:
-      "The part of the work that is rules, repetition and copying between systems. Software can hold all of it, and increasingly it can hold the judgement around it too.",
+      "The part of the work that is rules, repetition and copying between systems, and increasingly the judgement around it too.",
   },
 ];
 
@@ -178,28 +174,28 @@ export const howWeWork = [
   {
     step: "01",
     title: "We scope it with you.",
-    body: "A working session, then a written scope: what is in, what is out, what it costs and when it lands. You get that before anyone writes code, and it is what we are held to.",
+    body: "A working session, then a written scope: what is in, what it costs and when it lands, before anyone writes code.",
   },
   {
     step: "02",
     title: "You see it running early.",
-    body: "Work goes out in short cycles, each ending in something you can click. You change direction while changing direction is still cheap, which is the whole reason we work this way.",
+    body: "Work ships in short cycles, each ending in something you can click, so you change direction while that is still cheap.",
   },
   {
     step: "03",
     title: "We hand it over properly.",
-    body: "The code, the documentation, the accounts and a trained team. You own it outright. We stay on for support if you want that, and the system keeps running if you do not.",
+    body: "The code, the accounts, the documentation and a trained team. You own it outright, and it keeps running without us.",
   },
 ];
 
 export const engagements = [
   {
     title: "Fixed scope project",
-    body: "A defined build with a price and a date. Best when you know what you need and want certainty on both.",
+    body: "A defined build with a price and a date, for when you know what you need and want certainty on both.",
   },
   {
     title: "Monthly retainer",
-    body: "A standing share of our team for continuous work: new features, maintenance, support and the backlog that never ends.",
+    body: "A standing share of our team for continuous work: features, maintenance, support and the backlog that never ends.",
   },
   {
     title: "Embedded engineers",
@@ -210,23 +206,19 @@ export const engagements = [
 export const servicesFaq = [
   {
     q: "Do you only work with healthcare organisations?",
-    a: "No. Healthcare is where our own products live, but this team builds for banks, schools, logistics, energy, government agencies and startups. The engineering is the same work.",
+    a: "No. Healthcare is where our own products live, but this team builds for banks, schools, logistics, energy, government agencies and startups. Loopital Limited is registered in Nigeria, works as a distributed team and takes clients anywhere.",
+  },
+  {
+    q: "What does a project cost?",
+    a: "It depends on scope, and we quote before any work starts. Send a paragraph describing what you need and we come back with a written scope and a price, at no charge.",
   },
   {
     q: "Can you work alongside a team we already have?",
     a: "Yes. We embed with in-house teams, review their code, take the module they cannot staff, or lead the build and hand it back. Whichever leaves your team stronger.",
   },
   {
-    q: "Where is your team based?",
-    a: "Loopital Limited is registered in Nigeria and works as a distributed team. We build for clients anywhere and work across time zones.",
-  },
-  {
-    q: "What does a project cost?",
-    a: "It depends on scope, and we quote before any work starts. Send a short description of what you need and we come back with a written scope and a price, at no charge.",
-  },
-  {
     q: "Who owns the code you write?",
-    a: "You do, on delivery, unless we agree something else in writing. You get the repositories, the infrastructure accounts and the documentation with it.",
+    a: "You do, on delivery, unless we agree otherwise in writing. The repositories, the infrastructure accounts and the documentation come with it.",
   },
   {
     q: "Do you maintain what you build?",
@@ -276,7 +268,7 @@ export const platforms: PlatformPage[] = [
     category: "Education management",
     tagline: "The operating system for schools and training institutions.",
     description:
-      "Admissions, students, staff, classes, timetables, grades, fees and the messages that go home, in one platform. Built for schools, colleges and training institutions that are running the whole term out of a folder of spreadsheets.",
+      "Admissions, students, staff, classes, timetables, grades, fees and the messages that go home, in one platform. For schools and colleges running the whole term out of a folder of spreadsheets.",
     accent: productAccent.edm73,
     path: "/services/beacon",
     highlights: ["Admissions and enrolment", "Students and staff", "Grades and timetables", "Fees and communication"],
@@ -328,7 +320,7 @@ export const platforms: PlatformPage[] = [
     category: "Facility management",
     tagline: "Every facility, fully under control.",
     description:
-      "Assets, maintenance, work orders, service requests, vendors, compliance and space, across every building and site you run, from one platform. For estates, campuses, plants and anyone who gets the call when something breaks.",
+      "Assets, maintenance, work orders, service requests, vendors, compliance and space, across every building you run, from one platform. For estates, campuses, plants and anyone who gets the call when something breaks.",
     accent: productAccent.fms13,
     path: "/services/modus",
     highlights: ["Assets and maintenance", "Work orders and requests", "Vendors and contracts", "Compliance and safety"],
