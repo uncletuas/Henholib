@@ -10,12 +10,14 @@ import {
   engagements,
   servicesFaq,
   platforms,
+  externalPlatforms,
 } from "../config/services";
 import { CONTACT_EMAIL } from "../config/site";
 import beaconLogo from "../../imports/edm73-logo.svg";
 import modusLogo from "../../imports/modus-logo.svg";
+import osLogo from "../../imports/loopital-os-logo.svg";
 
-const logoFor: Record<string, string> = { beacon: beaconLogo, modus: modusLogo };
+const logoFor: Record<string, string> = { beacon: beaconLogo, modus: modusLogo, "loopital-os": osLogo };
 
 const h1: CSSProperties = {
   fontSize: "clamp(2.3rem,5.4vw,4.2rem)",
@@ -393,7 +395,7 @@ export function ServicesPage() {
             className="max-w-2xl mb-14"
           >
             <p style={{ ...label, marginBottom: "18px" }}>PLATFORMS</p>
-            <h2 style={{ ...h2, marginBottom: "20px" }}>Two of them are already built.</h2>
+            <h2 style={{ ...h2, marginBottom: "20px" }}>Three of them are already built.</h2>
             <p style={lede}>
               Some problems are common enough that we built the system once, properly, instead of building it
               again for every client. If yours is one of these, you are buying a platform, not a project.
@@ -461,6 +463,84 @@ export function ServicesPage() {
                       >
                         Explore {p.name}
                       </Link>
+                      <Link
+                        to={`/contact?topic=${p.id}`}
+                        className="inline-flex items-center px-7 py-3.5 text-[14px] font-semibold transition-colors hover:bg-white"
+                        style={{ color: colors.heading, border: `1px solid ${colors.hairlineStrong}` }}
+                      >
+                        {p.ctaLabel}
+                      </Link>
+                    </div>
+                  </motion.div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        {/* Loopital OS, which has a site of its own. Same band, but the way in is a
+            link off this site rather than a route on it. Index `platforms.length` keeps
+            the light/dark alternation running rather than restarting it. */}
+        {externalPlatforms.map((p, i) => {
+          const flipped = (platforms.length + i) % 2 === 1;
+          return (
+            <div
+              key={p.id}
+              style={{
+                background: flipped ? colors.surfaceMuted : colors.surface,
+                padding: "72px 0",
+                borderTop: `1px solid ${colors.hairline}`,
+              }}
+            >
+              <div className="max-w-7xl mx-auto px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                  <motion.div
+                    initial={{ opacity: 0, x: flipped ? 20 : -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.7 }}
+                    className={flipped ? "lg:order-2" : ""}
+                  >
+                    <Frame src={p.heroImage} alt={p.heroImageAlt} ratio="4/3" />
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    className={flipped ? "lg:order-1" : ""}
+                  >
+                    <div className="flex items-center gap-3 mb-6">
+                      <ImageWithFallback src={logoFor[p.id]} alt="" className="h-9 w-9 object-contain" />
+                      <div>
+                      <p
+                        style={{
+                          fontSize: "19px",
+                          fontWeight: 700,
+                          color: colors.heading,
+                          letterSpacing: "-0.02em",
+                          lineHeight: 1.2,
+                        }}
+                      >
+                        {p.name}
+                      </p>
+                      <p style={{ fontSize: "11.5px", fontWeight: 600, letterSpacing: "0.1em", color: p.accent }}>
+                        {p.category.toUpperCase()}
+                      </p>
+                      </div>
+                    </div>
+
+                    <h3 style={{ ...bandHeading, marginBottom: "16px" }}>{p.tagline}</h3>
+                    <p style={{ ...lede, fontSize: "16px", marginBottom: "28px" }}>{p.description}</p>
+
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href={p.href}
+                        className="inline-flex items-center px-7 py-3.5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90"
+                        style={{ background: gradientBrand }}
+                      >
+                        Explore {p.name}
+                      </a>
                       <Link
                         to={`/contact?topic=${p.id}`}
                         className="inline-flex items-center px-7 py-3.5 text-[14px] font-semibold transition-colors hover:bg-white"

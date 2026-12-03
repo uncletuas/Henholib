@@ -84,7 +84,7 @@ export const gradientBrandSoft = "rgba(10,10,11,0.06)";
 // Per-product accents, harmonized within the blue-green family.
 export const productAccent = {
   stack62: "#6D5AF0",
-  hms7: "#0D9F79",
+  os: "#0D9F79",
   henholib: "#F97316",
   fms13: "#0891B2",
   edm73: "#D6294E",

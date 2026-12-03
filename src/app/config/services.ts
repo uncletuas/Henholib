@@ -261,6 +261,47 @@ export interface PlatformPage {
   faq: { q: string; a: string }[];
 }
 
+/**
+ * A platform of ours that lives on its own domain.
+ *
+ * Loopital OS is the healthcare one. It is not a `PlatformPage`, because that type
+ * carries everything a dedicated page on THIS site needs (the idea, the steps, the
+ * split, the FAQ) and Loopital OS has a whole site of its own at os.loopital.com with
+ * all of that on it. Duplicating a shortened version here would be a second copy of the
+ * argument to keep in step, and the one that ranks would be the wrong one.
+ *
+ * So this is the short form: enough for the band on the services page, and a link out.
+ */
+export interface ExternalPlatform {
+  id: string;
+  name: string;
+  category: string;
+  tagline: string;
+  description: string;
+  accent: string;
+  /** Absolute, because it leaves this site. */
+  href: string;
+  heroImage: string;
+  heroImageAlt: string;
+  ctaLabel: string;
+}
+
+export const externalPlatforms: ExternalPlatform[] = [
+  {
+    id: "loopital-os",
+    name: "Loopital OS",
+    category: "Health operations",
+    tagline: "The operating system for a health business.",
+    description:
+      "One record for every department, the billing and the HMO claim that come off it, and the patients who keep coming back. For hospitals, clinics, pharmacies, laboratories and the HMOs and employers alongside them. Free for ever to join.",
+    accent: productAccent.os,
+    href: "https://os.loopital.com",
+    heroImage: "/media/clinic-team.jpg",
+    heroImageAlt: "A clinical team on a hospital ward in Nigeria",
+    ctaLabel: "Talk to us",
+  },
+];
+
 export const platforms: PlatformPage[] = [
   {
     id: "beacon",
