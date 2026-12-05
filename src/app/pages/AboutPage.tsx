@@ -1,106 +1,192 @@
-import { motion } from "motion/react";
-import { colors } from "../lib/brand";
 import { Link } from "react-router";
-import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { Reveal } from "../components/Reveal";
+import { Band, PageHero, Photo, Slab } from "../components/os/Layout";
 
-const teamImg = "/media/office-meeting.jpg";
-const officeImg = "/media/lagos-skyline.jpg";
+/**
+ * About Loopital.
+ *
+ * Laid out the way os.loopital.com is (December 2026): a short hero over the map, then
+ * sections that each take a different form, so the page has structure instead of a
+ * photograph beside a paragraph, repeated. One photograph, where people are the point.
+ *
+ * The copy used to describe "a global technology company that develops software
+ * products, artificial intelligence solutions, enterprise platforms..." which is true
+ * of a thousand companies and told nobody what Loopital actually makes. It now says it.
+ */
 
-const values = [
-  { title: "Product over process", desc: "We measure everything by the quality and impact of what we build. Great products come from focused engineering, clear thinking, and a relentless user focus." },
-  { title: "Built to last", desc: "We build software that organizations can depend on, reliable, secure, well-documented, and designed with long operational lifespans in mind." },
-  { title: "Global from day one", desc: "Our products are designed to serve organizations anywhere in the world. We build with international standards and diverse operational contexts in mind." },
-  { title: "Intelligence in everything", desc: "We believe AI should be embedded in operational software from the ground up, not bolted on. Every product we build incorporates intelligent capabilities where they create real value." },
+/** What we make, and who for. Three, compared side by side, so typographic cards. */
+const MAKE = [
+  {
+    title: "The Loopital app",
+    who: "For patients",
+    body: "Find care near you, ask Doc, book and pay, and carry one health record from facility to facility.",
+    points: ["Doc, the health assistant", "Verified facilities near you", "One Loopital ID and record"],
+    href: "/",
+    app: true,
+    go: "Open the app",
+  },
+  {
+    title: "Loopital OS",
+    who: "For health organisations",
+    body: "The healthcare ERP that hospitals, clinics, pharmacies, laboratories, HMOs and employers run on.",
+    points: ["Every department on one record", "Billing and HMO claims", "Works offline on Windows"],
+    href: "https://os.loopital.com",
+    app: true,
+    go: "Visit Loopital OS",
+  },
+  {
+    title: "Loopital Services",
+    who: "For any organisation",
+    body: "The team that builds all of this, building software, data and AI systems for others.",
+    points: ["Apps, sites and platforms", "Data and business intelligence", "AI and automation"],
+    href: "/services",
+    app: false,
+    go: "See our services",
+  },
+];
+
+/** What we hold ourselves to. Each one is a decision visible in the products. */
+const PRINCIPLES = [
+  {
+    title: "The record belongs to the patient.",
+    body: "A Loopital record follows the person, not the building. Any facility on the network can open it when they arrive, and nobody else can.",
+  },
+  {
+    title: "Joining the network is free, for ever.",
+    body: "Records, visits, payments, insurance cover and emergency dispatch cost a facility nothing. Care should never wait on an invoice.",
+  },
+  {
+    title: "Built for the network that exists.",
+    body: "Slow lines, outages and shared computers are the normal case here, so the software keeps working through them and catches up when the connection returns.",
+  },
+  {
+    title: "Every view is on the record.",
+    body: "Staff see only what their job needs, and each time a record is opened, it is logged with the person and the time.",
+  },
 ];
 
 export function AboutPage() {
   return (
     <div>
-      {/* Header */}
-      <section style={{ background: colors.surfaceMuted, padding: "80px 0 64px" }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
-            <h1 style={{ fontSize: "clamp(2.2rem,5vw,3.8rem)", fontWeight: 800, color: colors.heading, letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "20px" }}>
-              A technology company building for the long run.
-            </h1>
-            <p style={{ color: colors.textSecondary, fontSize: "18px", lineHeight: 1.8 }}>
-              Loopital Limited is a global technology company that develops software products, artificial intelligence solutions, enterprise platforms, websites, mobile applications, and digital systems that help organizations operate more efficiently.
+      <PageHero
+        focus="4.82,7.03"
+        title="We are building the network care runs on."
+        lede="Loopital Limited is a Nigerian technology company. We connect patients and the organisations that care for them, on one record that works everywhere."
+      >
+        <a href="/" className="os-btn">
+          Open Loopital
+        </a>
+        <Link to="/contact" className="os-btn-line">
+          Talk to us
+        </Link>
+      </PageHero>
+
+      {/* ── What we make: three, compared ─────────────────────────────── */}
+      <Band>
+        <Reveal>
+          <h2 className="os-h2 max-w-[20ch]">Three things, one network.</h2>
+        </Reveal>
+        <div className="mt-14 grid gap-10 lg:grid-cols-3 lg:gap-12">
+          {MAKE.map((m, i) => (
+            <Reveal key={m.title} delay={i * 0.08}>
+              {m.app ? (
+                <a href={m.href} className="os-card os-row-link">
+                  <Card m={m} />
+                </a>
+              ) : (
+                <Link to={m.href} className="os-card os-row-link">
+                  <Card m={m} />
+                </Link>
+              )}
+            </Reveal>
+          ))}
+        </div>
+      </Band>
+
+      {/* ── Why: plain text beside the one photograph ─────────────────── */}
+      <Band tone="ground">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+          <Reveal>
+            <h2 className="os-h2 max-w-[16ch]">A patient's history should not live in a folder.</h2>
+            <p className="os-lede mt-6 max-w-[48ch]">
+              Today it is spread across every facility a person has ever visited: a card here, a file there, a system
+              that talks to nothing. Each new hospital starts from scratch, and the patient pays for the same test twice.
             </p>
-          </motion.div>
+            <p className="os-lede mt-4 max-w-[48ch]">
+              We are fixing both sides at once. Patients carry one record in the Loopital app. Facilities run on
+              Loopital OS, which reads and writes that record. Between them, care can finally pick up where it left off.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <Photo src="/media/clinic-team.jpg" alt="A clinical team on a hospital ward in Nigeria" ratio="4/3" />
+          </Reveal>
         </div>
-      </section>
+      </Band>
 
-      {/* Mission */}
-      <section style={{ background: colors.surface, padding: "96px 0" }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col gap-7">
-              <div>                <h2 style={{ fontSize: "clamp(1.8rem,3.5vw,2.8rem)", fontWeight: 800, color: colors.heading, letterSpacing: "-0.025em", lineHeight: 1.2, marginBottom: "20px" }}>
-                  To build technology that moves organizations forward.
-                </h2>
-                <p style={{ color: colors.textSecondary, fontSize: "16px", lineHeight: 1.8, marginBottom: "16px" }}>
-                  We founded Loopital on a single conviction: most organizations are limited not by ambition, but by the technology available to them. Too many businesses and institutions still run on outdated, fragmented, or poorly designed software systems.
-                </p>
-                <p style={{ color: colors.textSecondary, fontSize: "16px", lineHeight: 1.8 }}>
-                  Loopital exists to close that gap, by building products that are genuinely excellent, and by helping other organizations bring that same quality to their own technology.
-                </p>
-              </div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-              <div className=" overflow-hidden" style={{ aspectRatio: "4/3", boxShadow: "0 24px 64px rgba(0,0,0,0.1)" }}>
-                <ImageWithFallback src={teamImg} alt="Loopital team" className="w-full h-full object-cover" />
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section style={{ background: colors.surfaceMuted, padding: "96px 0" }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-14">
-            <h2 style={{ fontSize: "clamp(1.8rem,3.5vw,2.8rem)", fontWeight: 800, color: colors.heading, letterSpacing: "-0.025em", lineHeight: 1.2, maxWidth: "480px" }}>
-              The principles that guide everything we build.
-            </h2>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {values.map((v, i) => (
-              <motion.div key={v.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="p-8  bg-white" style={{ border: "1px solid rgba(0,0,0,0.06)" }}>
-                <h3 style={{ fontWeight: 700, fontSize: "18px", color: colors.heading, marginBottom: "10px" }}>{v.title}</h3>
-                <p style={{ color: colors.textSecondary, fontSize: "15px", lineHeight: 1.75 }}>{v.desc}</p>
-              </motion.div>
+      {/* ── Principles: numbered rows ──────────────────────────────────── */}
+      <Band>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+          <Reveal>
+            <h2 className="os-h2 max-w-[12ch]">What we hold ourselves to.</h2>
+          </Reveal>
+          <div className="os-rows">
+            {PRINCIPLES.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.05}>
+                <div className="os-row grid gap-2 py-7 sm:grid-cols-[3rem_1fr] sm:gap-6">
+                  <span className="os-meta pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="os-h4">{p.title}</h3>
+                    <p className="os-body mt-2 max-w-[56ch]">{p.body}</p>
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
-      </section>
+      </Band>
 
-      {/* HQ */}
-      <section style={{ background: colors.surface, padding: "96px 0" }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-              <div className=" overflow-hidden" style={{ aspectRatio: "4/3", boxShadow: "0 24px 64px rgba(0,0,0,0.1)" }}>
-                <ImageWithFallback src={officeImg} alt="Loopital" className="w-full h-full object-cover" />
-              </div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col gap-6">
-              <div>
-                <h2 style={{ fontSize: "clamp(1.6rem,3vw,2.4rem)", fontWeight: 800, color: colors.heading, letterSpacing: "-0.025em", lineHeight: 1.2, marginBottom: "16px" }}>
-                  Global products, built to travel.
-                </h2>
-                <p style={{ color: colors.textSecondary, fontSize: "16px", lineHeight: 1.8 }}>
-                  Loopital is a Nigerian technology company building software products for users and organizations around the world. We work as a distributed team, and everything we ship is designed to be used anywhere.
-                </p>
-              </div>
-              <div className="flex gap-3 mt-2">
-                <Link to="/contact" className="inline-flex items-center px-6 py-3  font-semibold text-sm transition-all hover:opacity-90" style={{ background: colors.blue, color: "#fff" }}>
-                  Contact us
-                </Link>
-              </div>
-            </motion.div>
-          </div>
+      {/* ── Where: a window onto the map, lens on Port Harcourt ────────── */}
+      <Band tone="window" focus="4.82,7.03">
+        <div className="min-h-[46vh] lg:flex lg:items-center">
+          <Reveal>
+            <h2 className="os-h2 max-w-[14ch]">Built in Port Harcourt, for Africa.</h2>
+            <p className="os-lede mt-6 max-w-[40ch]">
+              We are a distributed team headquartered in Nigeria. Facilities join the network in Nigeria today, and
+              everything we build is made to cross borders with the patient.
+            </p>
+          </Reveal>
         </div>
-      </section>
+      </Band>
+
+      <Slab
+        title="Build it with us."
+        lede="Bring your facility onto the network, partner with us, or have the team behind Loopital build what you need."
+      >
+        <Link to="/contact" className="os-btn">
+          Contact us
+        </Link>
+        <a href="https://os.loopital.com/register" className="os-btn-line">
+          Register a facility
+        </a>
+      </Slab>
     </div>
+  );
+}
+
+function Card({ m }: { m: (typeof MAKE)[number] }) {
+  return (
+    <>
+      <p className="os-meta">{m.who}</p>
+      <h3 className="mt-2">{m.title}</h3>
+      <p>{m.body}</p>
+      <ul>
+        {m.points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+      <span className="os-card-go inline-flex items-center gap-2">
+        {m.go} <span className="os-arrow">&rarr;</span>
+      </span>
+    </>
   );
 }

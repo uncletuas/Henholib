@@ -59,7 +59,7 @@ export const services: ServiceLine[] = [
     name: "Desktop apps",
     summary: "Software for the machine on the desk, not just the browser tab.",
     detail:
-      "Windows, macOS and Linux tools for front desks, clinical workstations, point of sale and anything that needs local files, printers or hardware.",
+      "Windows, macOS and Linux tools for front desks, workstations, point of sale and anything that needs printers, hardware or to keep working offline, like our own Loopital OS app.",
   },
   {
     // Not "platforms": the services page anchors its Beacon and Modus band at
@@ -291,14 +291,14 @@ export const externalPlatforms: ExternalPlatform[] = [
     id: "loopital-os",
     name: "Loopital OS",
     category: "Health operations",
-    tagline: "The operating system for a health business.",
+    tagline: "The healthcare ERP and hospital management system.",
     description:
-      "One record for every department, the billing and the HMO claim that come off it, and the patients who keep coming back. For hospitals, clinics, pharmacies, laboratories and the HMOs and employers alongside them. Free for ever to join.",
+      "Every department of a facility on one record, from the front desk to the HMO claim, for hospitals, clinics, pharmacies, laboratories, HMOs and employers. Free for ever to join.",
     accent: productAccent.os,
     href: "https://os.loopital.com",
     heroImage: "/media/clinic-team.jpg",
     heroImageAlt: "A clinical team on a hospital ward in Nigeria",
-    ctaLabel: "Talk to us",
+    ctaLabel: "Visit Loopital OS",
   },
 ];
 

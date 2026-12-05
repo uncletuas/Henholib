@@ -14,15 +14,14 @@ export function TermsPage() {
   ];
 
   return (
-    <div style={{ background: colors.surface }}>
-      <section style={{ background: colors.surfaceMuted, padding: "80px 0 48px" }}>
+    <div>
+      <section className="os-window" style={{ padding: "80px 0 40px" }}>
         <div className="max-w-3xl mx-auto px-6">
-          <p style={{ color: colors.blue, fontSize: "13px", fontWeight: 600, letterSpacing: "0.07em", marginBottom: "12px" }}>LEGAL</p>
-          <h1 style={{ fontSize: "clamp(2rem,4vw,3rem)", fontWeight: 800, color: colors.heading, letterSpacing: "-0.025em", marginBottom: "12px" }}>Terms of Service</h1>
+          <h1 className="os-h1-page" style={{ marginBottom: "14px" }}>Terms of Service</h1>
           <p style={{ color: colors.textTertiary, fontSize: "14px" }}>Effective date: June 9, 2026</p>
         </div>
       </section>
-      <section style={{ padding: "64px 0 96px" }}>
+      <section style={{ padding: "56px 0 96px", background: "#FFFFFF", borderTop: "1px solid var(--os-rule)" }}>
         <div className="max-w-3xl mx-auto px-6 flex flex-col gap-10">
           <p style={{ color: colors.textSecondary, fontSize: "16px", lineHeight: 1.8 }}>
             These Terms of Service govern your use of all products, services, and websites operated by Loopital Limited. Please read them carefully before using our services.

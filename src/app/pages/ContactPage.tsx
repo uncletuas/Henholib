@@ -4,6 +4,7 @@ import { colors } from "../lib/brand";
 import type { FormEvent } from "react";
 import { motion } from "motion/react";
 import { contactApi } from "../lib/api";
+import { PageHero } from "../components/os/Layout";
 
 /** The topics the form offers, and the values ?topic= can name. */
 const SUBJECTS = [
@@ -60,7 +61,7 @@ export function ContactPage() {
     padding: "12px 16px",
     borderRadius: 0,
     border: "1px solid rgba(0,0,0,0.1)",
-    background: colors.surfaceMuted,
+    background: "#FFFFFF",
     color: colors.heading,
     fontSize: "15px",
     outline: "none",
@@ -73,23 +74,14 @@ export function ContactPage() {
 
   return (
     <div>
-      {/* Header */}
-      <section style={{ background: colors.surfaceMuted, padding: "80px 0 64px" }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
-            <h1 style={{ fontSize: "clamp(2.2rem,5vw,3.8rem)", fontWeight: 800, color: colors.heading, letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "20px" }}>
-              Let's talk.
-            </h1>
-            <p style={{ color: colors.textSecondary, fontSize: "18px", lineHeight: 1.8 }}>
-              Whether you have a question about Loopital, want to bring your hospital on board, or are exploring a partnership, we're ready to hear from you.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        title="Let's talk."
+        lede="A question about Loopital, a facility to bring onto the network, a project for our team, or a partnership. We reply within one business day."
+      />
 
       {/* Main content */}
-      <section style={{ background: colors.surface, padding: "80px 0" }}>
-        <div className="max-w-7xl mx-auto px-6">
+      <section style={{ background: "var(--os-ground-2)", padding: "80px 0" }}>
+        <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
             {/* Left info */}
             <div className="lg:col-span-2 flex flex-col gap-10">
@@ -99,7 +91,7 @@ export function ContactPage() {
                 {contactInfo.map((c) => (
                   <div key={c.label}>
                     <p style={{ fontSize: "12px", fontWeight: 600, color: colors.textTertiary, letterSpacing: "0.06em", marginBottom: "4px" }}>{c.label.toUpperCase()}</p>
-                    <a href={c.href} className="transition-colors hover:text-[#2563EB]" style={{ fontSize: "16px", color: colors.heading, fontWeight: 500 }}>
+                    <a href={c.href} className="transition-colors hover:underline" style={{ fontSize: "16px", color: colors.heading, fontWeight: 500 }}>
                       {c.value}
                     </a>
                   </div>
@@ -110,12 +102,13 @@ export function ContactPage() {
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col gap-4">
                 <h2 style={{ fontWeight: 700, fontSize: "20px", color: colors.heading }}>What we help with</h2>
                 {[
-                  { tag: "Hospitals & partners", desc: "Bringing your hospital, pharmacy, lab or HMO onto Loopital" },
+                  { tag: "Health organisations", desc: "Bringing your hospital, pharmacy, lab or HMO onto Loopital OS" },
+                  { tag: "Projects", desc: "Software, data or AI built by the team behind Loopital" },
                   { tag: "Partnership opportunities", desc: "Business partnerships, reseller arrangements, and integrations" },
                   { tag: "Support", desc: "Help with your Loopital account or your facility's workspace" },
                 ].map(item => (
-                  <div key={item.tag} className="flex flex-col gap-1 p-4 " style={{ background: colors.surfaceMuted, border: "1px solid rgba(0,0,0,0.06)" }}>
-                    <p style={{ fontWeight: 600, fontSize: "14px", color: colors.blue }}>{item.tag}</p>
+                  <div key={item.tag} className="flex flex-col gap-1 py-4" style={{ borderTop: "1px solid var(--os-rule)" }}>
+                    <p style={{ fontWeight: 700, fontSize: "15px", color: colors.heading }}>{item.tag}</p>
                     <p style={{ fontSize: "13px", color: colors.textSecondary }}>{item.desc}</p>
                   </div>
                 ))}
@@ -126,7 +119,7 @@ export function ContactPage() {
             <div className="lg:col-span-3 flex flex-col gap-8">
               {/* Contact form */}
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <div className="p-8 " style={{ background: colors.surfaceMuted, border: "1px solid rgba(0,0,0,0.07)" }}>
+                <div className="p-8" style={{ background: "#FFFFFF", border: "1px solid var(--os-rule)" }}>
                   {sent ? (
                     <div className="flex flex-col items-center gap-4 py-12 text-center">
                       <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: "#ECFDF5" }}>
@@ -141,11 +134,11 @@ export function ContactPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
                           <label style={{ fontSize: "13px", fontWeight: 500, color: colors.textSecondary }}>Full name</label>
-                          <input type="text" required placeholder="Jane Smith" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} style={inputStyle} onFocus={e => { (e.target as HTMLInputElement).style.borderColor = colors.blue; }} onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(0,0,0,0.1)"; }} />
+                          <input type="text" required placeholder="Jane Smith" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} style={inputStyle} onFocus={e => { (e.target as HTMLInputElement).style.borderColor = colors.heading; }} onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(0,0,0,0.1)"; }} />
                         </div>
                         <div className="flex flex-col gap-1.5">
                           <label style={{ fontSize: "13px", fontWeight: 500, color: colors.textSecondary }}>Email address</label>
-                          <input type="email" required placeholder="jane@company.com" value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))} style={inputStyle} onFocus={e => { (e.target as HTMLInputElement).style.borderColor = colors.blue; }} onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(0,0,0,0.1)"; }} />
+                          <input type="email" required placeholder="jane@company.com" value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))} style={inputStyle} onFocus={e => { (e.target as HTMLInputElement).style.borderColor = colors.heading; }} onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(0,0,0,0.1)"; }} />
                         </div>
                       </div>
                       <div className="flex flex-col gap-1.5">
@@ -159,10 +152,10 @@ export function ContactPage() {
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label style={{ fontSize: "13px", fontWeight: 500, color: colors.textSecondary }}>Message</label>
-                        <textarea required rows={5} placeholder="Tell us more about what you need…" value={form.message} onChange={e => setForm(p => ({ ...p, message: e.target.value }))} style={{ ...inputStyle, resize: "vertical" }} onFocus={e => { (e.target as HTMLTextAreaElement).style.borderColor = colors.blue; }} onBlur={e => { (e.target as HTMLTextAreaElement).style.borderColor = "rgba(0,0,0,0.1)"; }} />
+                        <textarea required rows={5} placeholder="Tell us more about what you need…" value={form.message} onChange={e => setForm(p => ({ ...p, message: e.target.value }))} style={{ ...inputStyle, resize: "vertical" }} onFocus={e => { (e.target as HTMLTextAreaElement).style.borderColor = colors.heading; }} onBlur={e => { (e.target as HTMLTextAreaElement).style.borderColor = "rgba(0,0,0,0.1)"; }} />
                       </div>
                       {error && <p style={{ color: "#DC2626", fontSize: "13px" }}>{error}</p>}
-                      <button type="submit" disabled={loading} className="py-3.5  font-semibold text-sm transition-all hover:opacity-90 disabled:opacity-60 flex items-center justify-center" style={{ background: colors.blue, color: "#fff" }}>
+                      <button type="submit" disabled={loading} className="os-btn disabled:opacity-60">
                         {loading ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : "Send message"}
                       </button>
                     </form>

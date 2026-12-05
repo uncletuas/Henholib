@@ -119,8 +119,8 @@ export const pageSeo: Record<string, PageSeo> = {
   "/about": {
     title: "About Loopital, Health Technology Built in Nigeria",
     description:
-      "Loopital is a Nigerian health technology company building one connected health record, so every patient can find care, book doctors and pay for treatment.",
-    image: "/media/office-meeting.jpg",
+      "Loopital is a Nigerian health technology company: the Loopital app for patients, Loopital OS, the healthcare ERP for hospitals, clinics, pharmacies and HMOs, and software services.",
+    image: "/media/clinic-team.jpg",
     jsonLd: organizationLd,
   },
   "/insights": {
@@ -131,7 +131,7 @@ export const pageSeo: Record<string, PageSeo> = {
   "/contact": {
     title: "Contact Loopital",
     description:
-      "Talk to the Loopital team about bringing your hospital onto Loopital, partnerships, support or press. Send us a message.",
+      "Talk to the Loopital team about bringing your facility onto Loopital OS, a software project, partnerships, support or press. We reply within one business day.",
   },
   "/tuamene.bestgod": {
     title: "Tuamene Bestgod, Founder & CEO of Loopital",

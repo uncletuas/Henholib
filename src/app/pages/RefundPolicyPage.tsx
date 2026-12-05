@@ -104,10 +104,10 @@ const sections: Section[] = [
 
 export function RefundPolicyPage() {
   return (
-    <div style={{ background: colors.bg }}>
-      <section style={{ background: colors.bgSubtle, padding: "clamp(56px,6vw,80px) 24px clamp(32px,4vw,48px)" }}>
+    <div>
+      <section className="os-window" style={{ padding: "clamp(56px,6vw,80px) 24px clamp(32px,4vw,48px)" }}>
         <div className="mx-auto" style={{ maxWidth: 760 }}>
-          <h1 style={{ fontSize: "clamp(2rem,4vw,2.85rem)", color: colors.heading, letterSpacing: "-0.025em", marginBottom: 12 }}>
+          <h1 className="os-h1-page" style={{ marginBottom: 12 }}>
             Refund Policy
           </h1>
           <p style={{ color: colors.textTertiary, fontSize: "14px" }}>
@@ -116,7 +116,7 @@ export function RefundPolicyPage() {
         </div>
       </section>
 
-      <section style={{ padding: "clamp(40px,5vw,64px) 24px clamp(64px,7vw,96px)" }}>
+      <section style={{ background: "#FFFFFF", borderTop: "1px solid var(--os-rule)", padding: "clamp(40px,5vw,64px) 24px clamp(64px,7vw,96px)" }}>
         <div className="mx-auto flex flex-col gap-9" style={{ maxWidth: 760 }}>
           <p style={{ color: colors.textSecondary, fontSize: "17px", lineHeight: 1.8 }}>
             We would rather refund you than keep money you feel you should not

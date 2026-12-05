@@ -1,0 +1,841 @@
+/* The design layer of os.loopital.com, shared with the company site so the two read as
+   one company. Copied from loopital-app/apps/hms-web/src/app/globals.css (the .site
+   section); keep the two in step when either changes. Everything is scoped to .site,
+   which RootLayout puts around every page. */
+.site {
+  --mint: #0e9f6e;
+}
+
+/* =======================================================================
+   Loopital OS, the public surface
+
+   December 2026. The public site was mint green buttons, dark green washes and
+   28px rounded photographs; the company pages at loopital.com were white, near
+   black and square. Two halves of one company that looked like two companies.
+   This is the company's typography and palette, brought over so the product
+   site and the company site read as one thing.
+
+   Every token and every class here is scoped to `.site`, which only the public
+   pages carry. The workstations behind the login keep the tokens at the top of
+   this file: #222 ink, mint primaries, 16px radii. Nothing in this section can
+   reach them, which is the whole reason it is written as a scoped layer rather
+   than as a change to the tokens above.
+
+   Three rules decide what belongs here:
+     - Separation comes from space and from a hairline, never from a tinted
+       panel. There are two grounds, white and one step down.
+     - A photograph sits in a square frame with a soft lift. A rounded corner on
+       an image is the thing that made the old site look like a template.
+     - Green is the wordmark and the live state. It is not the button colour.
+   ======================================================================= */
+
+.site {
+  /* Grounds. Two, and no gradients. */
+  --os-ground: #ffffff;
+  --os-ground-2: #f7f7f8;
+  --os-inset: #f2f2f4;
+
+  /* Type. Near-black rather than blue-black, and greys that are actually grey. */
+  --os-heading: #0a0a0b;
+  --os-text: #1a1a1c;
+  --os-text-2: #5b5d63;
+  --os-text-3: #8a8c93;
+
+  /* Rules. The only thing that divides one band from the next. */
+  --os-rule: rgba(10, 10, 11, 0.1);
+  --os-rule-strong: rgba(10, 10, 11, 0.18);
+
+  /* The dark slab that closes the page, and the type that sits on it. */
+  --os-slab: #0a0a0b;
+  --os-slab-rule: rgba(255, 255, 255, 0.14);
+  --os-on-slab-2: rgba(255, 255, 255, 0.64);
+  --os-on-slab-3: rgba(255, 255, 255, 0.42);
+
+  /* The one shadow on the site. Photographs, and nothing else. */
+  --os-lift: 0 24px 64px rgba(10, 10, 11, 0.12);
+}
+
+/* ── Type scale ────────────────────────────────────────────────────────── */
+
+.site .os-h1 {
+  font-size: clamp(2.3rem, 5.4vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  color: var(--os-heading);
+}
+.site .os-h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 1.14;
+  color: var(--os-heading);
+}
+.site .os-h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--os-heading);
+}
+/* The row heading: a service, a module, a kind of establishment. Sits in the left
+   column of a ruled row, so it is the size of strong body text and not of a heading. */
+.site .os-h4 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--os-heading);
+}
+.site .os-lede {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--os-text-2);
+}
+.site .os-body {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--os-text-2);
+}
+/* A line of fact above or below a heading: which organisations, which modules. Plain
+   grey at a readable size. Deliberately NOT a small-caps kicker; those were taken off
+   this site in November and are not coming back under a new name. */
+.site .os-meta {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--os-text-3);
+}
+
+/* On the slab, the same scale inverts. */
+.site .on-slab .os-h1,
+.site .on-slab .os-h2,
+.site .on-slab .os-h3,
+.site .on-slab .os-h4 {
+  color: #ffffff;
+}
+.site .on-slab .os-lede,
+.site .on-slab .os-body {
+  color: var(--os-on-slab-2);
+}
+.site .on-slab .os-meta {
+  color: var(--os-on-slab-3);
+}
+
+/* ── Photography ───────────────────────────────────────────────────────── */
+
+/* A square frame with a soft lift. No radius, by decision: see the header of this
+   section. `img` inside is positioned by the markup, so this only sets the crop. */
+.site .os-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--os-inset);
+  box-shadow: var(--os-lift);
+}
+.site .os-frame > img {
+  object-fit: cover;
+}
+/* The same frame flat, for a photograph that sits inside a band that already has
+   its own edge and would otherwise show two shadows crossing. */
+.site .os-frame-flat {
+  box-shadow: none;
+}
+
+/* ── Actions ───────────────────────────────────────────────────────────── */
+
+/* Solid ink, square. The primary action is not a gradient and not a pill, and it is
+   not the brand green: green on this site means live, not clickable. */
+.site .os-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 15px 28px;
+  border-radius: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  background: var(--os-heading);
+  color: #ffffff;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+.site .os-btn:hover {
+  background: #000000;
+}
+.site .os-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 14px 24px;
+  border-radius: 0;
+  border: 1px solid var(--os-rule-strong);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--os-heading);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.site .os-btn-line:hover {
+  border-color: var(--os-heading);
+  background: var(--os-ground-2);
+}
+
+/* The pair again, for the slab. */
+.site .on-slab .os-btn {
+  background: #ffffff;
+  color: var(--os-heading);
+}
+.site .on-slab .os-btn:hover {
+  background: rgba(255, 255, 255, 0.88);
+}
+.site .on-slab .os-btn-line {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+.site .on-slab .os-btn-line:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Rows ──────────────────────────────────────────────────────────────── */
+
+/* The ruled row is this site's card. A list of them reads as one table of
+   information rather than as a dozen floating rectangles. */
+.site .os-row {
+  border-top: 1px solid var(--os-rule);
+}
+.site .on-slab .os-row {
+  border-top-color: var(--os-slab-rule);
+}
+.site .os-rows > :last-child {
+  border-bottom: 1px solid var(--os-rule);
+}
+.site .on-slab .os-rows > :last-child {
+  border-bottom-color: var(--os-slab-rule);
+}
+
+/* A link in a ruled row: the whole row answers the pointer by moving its text, not by
+   lifting a card off the page. */
+.site .os-row-link {
+  transition: color 0.2s ease;
+}
+.site .os-row-link .os-arrow {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.site .os-row-link:hover .os-arrow {
+  transform: translateX(4px);
+}
+
+/* The one place green survives on this site, besides the wordmark: something that is
+   running right now. A 6px dot, and never a background. */
+.site .os-live {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mint);
+  box-shadow: 0 0 0 3px rgba(14, 159, 110, 0.16);
+}
+
+/* The action at header and in-row size. Same square ink, less of it. */
+.site .os-btn-sm {
+  padding: 10px 18px;
+  font-size: 14.5px;
+}
+
+/* The heading of a page behind the menu. Smaller than the landing page's, because it
+   sits above a breadcrumb trail and a body of text rather than carrying a page on its
+   own, and because the longest of them breaks badly at the landing size. */
+.site .os-h1-page {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--os-heading);
+}
+
+/* One number, stated plainly. It was 104px of mint-to-white gradient on a dark slab,
+   which is the single loudest thing the old site did. */
+.site .os-stat {
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  color: var(--os-heading);
+}
+.site .on-slab .os-stat {
+  color: #ffffff;
+}
+
+/* =======================================================================
+   Tiles and product shots
+
+   Added December 2026 after the owner compared the site to unity.com and
+   spacexsi.com. Both carry their pages on images and short lines rather than
+   on paragraphs: a tile is a picture, a title and one sentence, the whole tile
+   is the link, and there is no icon and no button inside it. The first pass of
+   this restyle was correct about colour and wrong about density, with sixty
+   word paragraphs in ruled rows where those sites use eight words and a
+   photograph.
+   ======================================================================= */
+
+/* The tile. No border: the image is the edge, and a frame around a photograph
+   on a white page is the thing that makes a grid look like a form. */
+.site .os-tile {
+  display: block;
+  position: relative;
+}
+.site .os-tile .os-tile-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--os-inset);
+  aspect-ratio: 16 / 10;
+}
+.site .os-tile .os-tile-media > img {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.site .os-tile:hover .os-tile-media > img {
+  transform: scale(1.03);
+}
+.site .os-tile h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--os-heading);
+  margin-top: 20px;
+}
+.site .os-tile p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--os-text-2);
+  margin-top: 8px;
+}
+.site .on-slab .os-tile h3 {
+  color: #ffffff;
+}
+.site .on-slab .os-tile p {
+  color: var(--os-on-slab-2);
+}
+
+/* A screenshot of the app.
+   
+   Unlike a photograph, a product shot is mostly white, so on a white page it
+   has no edge of its own and appears to bleed into the band. The hairline is
+   therefore doing real work here and is not decoration: it is what makes the
+   image read as a screen. */
+.site .os-shot {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--os-rule);
+  box-shadow: var(--os-lift);
+}
+.site .os-shot > img {
+  object-fit: cover;
+  object-position: top center;
+}
+/* Inside a tile the shot sits flush with the tile's own media box and keeps
+   only its hairline, or the shadow doubles against the one below it. */
+.site .os-tile-media.os-shot {
+  box-shadow: none;
+}
+
+/* =======================================================================
+   Designed components
+
+   December 2026, second pass. The first was a photograph beside a paragraph,
+   repeated down the page, with a grid of six more photographs in the middle.
+   That is a template, not a design: every band had the same internal shape, so
+   the page had no structure, and using a photograph for everything meant none
+   of them carried any weight.
+
+   What unity.com actually does is vary the FORM of each section. A dense card
+   grid, then one product shot large enough to carry a section by itself, then a
+   block of plain text with no image at all, then a compact index set like a
+   footnote. The components below are that vocabulary. Photographs are now
+   rationed to the one or two places where a human being is the point.
+   ======================================================================= */
+
+/* ── The index ───────────────────────────────────────────────────────────
+   A dense, ordered list of things, with what each one is on the right. This
+   carries the module list, which is a specification and wants to read like
+   one: scannable, aligned, and nothing between the rows but a hairline. */
+.site .os-index {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 24px;
+  padding: 13px 0;
+  border-top: 1px solid var(--os-rule);
+}
+.site .os-index:last-child {
+  border-bottom: 1px solid var(--os-rule);
+}
+.site .os-index > .os-index-name {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--os-heading);
+  letter-spacing: -0.01em;
+}
+.site .os-index > .os-index-note {
+  font-size: 12.5px;
+  color: var(--os-text-3);
+  white-space: nowrap;
+}
+
+/* ── The rail ────────────────────────────────────────────────────────────
+   A sequence that happens in an order, drawn as one continuous line with the
+   stages sitting on it. Horizontal on a desk, vertical on a phone, and it is
+   the line that does the work rather than a number in a circle. */
+.site .os-rail {
+  position: relative;
+  display: grid;
+  gap: 28px;
+}
+.site .os-rail::before {
+  content: "";
+  position: absolute;
+  background: var(--os-rule-strong);
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+}
+.site .os-rail-step {
+  position: relative;
+  padding-left: 28px;
+}
+.site .os-rail-step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--os-heading);
+}
+@media (min-width: 900px) {
+  .site .os-rail {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0;
+  }
+  .site .os-rail::before {
+    left: 0;
+    right: 0;
+    top: 3px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .site .os-rail-step {
+    padding-left: 0;
+    padding-top: 26px;
+    padding-right: 24px;
+  }
+  .site .os-rail-step::before {
+    top: 0;
+    left: 0;
+  }
+}
+.site .os-rail-step h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--os-heading);
+}
+.site .os-rail-step p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--os-text-2);
+  max-width: 30ch;
+}
+
+/* ── The legend ──────────────────────────────────────────────────────────
+   Short labels beneath a product shot that point into it, so the screenshot
+   is a figure with a key rather than a picture the reader has to decode. */
+.site .os-legend {
+  display: grid;
+  gap: 0 32px;
+  margin-top: 0;
+}
+.site .os-legend > div {
+  padding-top: 16px;
+  border-top: 1px solid var(--os-rule);
+}
+.site .os-legend dt {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--os-heading);
+  letter-spacing: -0.01em;
+}
+.site .os-legend dd {
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--os-text-2);
+}
+
+/* ── The typographic card ────────────────────────────────────────────────
+   A card with no picture in it. Rule across the top, a heading, a line, and
+   the three things it actually covers. Used where three options are being
+   compared, which is a job a photograph cannot do. */
+.site .os-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 22px;
+  border-top: 2px solid var(--os-heading);
+  transition: border-color 0.25s ease;
+}
+.site .os-card h3 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--os-heading);
+}
+.site .os-card > p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--os-text-2);
+}
+.site .os-card ul {
+  margin-top: 20px;
+  margin-bottom: 22px;
+}
+.site .os-card li {
+  padding: 9px 0;
+  font-size: 14px;
+  color: var(--os-text-2);
+  border-top: 1px solid var(--os-rule);
+}
+.site .os-card .os-card-go {
+  margin-top: auto;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--os-heading);
+}
+
+/* ── The compact index of names ──────────────────────────────────────────
+   Thirteen kinds of establishment, set the way unity.com sets its creator
+   credits: small, in columns, and clearly a reference rather than a feature. */
+.site .os-names a {
+  display: block;
+  padding: 9px 0;
+  font-size: 14px;
+  color: var(--os-text-2);
+  border-top: 1px solid var(--os-rule);
+  transition: color 0.2s ease;
+}
+.site .os-names a:hover {
+  color: var(--os-heading);
+}
+
+/* =======================================================================
+   Motion
+
+   December 2026, third pass. The owner: "no artistic, lively and moving
+   animations ... make it feel like a map and the scroller following it to a
+   healthcare facility". Three pieces of real motion, each tied to meaning
+   rather than decoration: the product shot settles into place, the patient
+   app floats, a route draws itself to a hospital as the page scrolls, and
+   records flow across a map of Africa. Every one of them stops under
+   prefers-reduced-motion and leaves a complete still picture behind.
+   ======================================================================= */
+
+/* ── The hero shot settles ───────────────────────────────────────────────
+   Tilted back in perspective and lowered, then standing up, once, on load. */
+.site .os-settle {
+  transform-origin: 50% 0%;
+  animation: osSettle 1.4s cubic-bezier(0.16, 0.8, 0.2, 1) 0.25s both;
+}
+@keyframes osSettle {
+  from {
+    opacity: 0;
+    transform: perspective(1600px) rotateX(14deg) translateY(60px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A slow drift for the phones, staggered so they never move in step. */
+.site .os-float {
+  animation: osFloat 7s ease-in-out infinite;
+}
+@keyframes osFloat {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* ── The journey ─────────────────────────────────────────────────────────
+   Tall wrapper, sticky stage: the reader scrolls through 320vh while the
+   stage holds still and the route draws. */
+.site .os-journey {
+  position: relative;
+  height: 320vh;
+  background: var(--os-ground-2);
+}
+.site .os-journey-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 76px;
+  overflow: hidden;
+}
+.site .os-journey-stage > div {
+  width: 100%;
+}
+.site .os-journey-map {
+  border: 1px solid var(--os-rule);
+  background: #ffffff;
+  box-shadow: var(--os-lift);
+}
+.site .os-journey-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+}
+.site .os-journey-step {
+  padding: 16px 0 16px 20px;
+  border-left: 2px solid var(--os-rule);
+  opacity: 0.38;
+  transition: opacity 0.4s ease, border-color 0.4s ease;
+}
+.site .os-journey-step.is-past {
+  opacity: 0.6;
+}
+.site .os-journey-step.is-on {
+  opacity: 1;
+  border-left-color: var(--os-heading);
+}
+.site .os-journey-step h3 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--os-heading);
+}
+.site .os-journey-step p {
+  margin-top: 5px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--os-text-2);
+  max-width: 40ch;
+}
+.site .os-journey-bar {
+  height: 2px;
+  background: var(--os-rule);
+  overflow: hidden;
+}
+.site .os-journey-bar > div {
+  height: 100%;
+  background: var(--mint);
+  transform-origin: left;
+  transform: scaleX(1);
+}
+.site .os-journey:not(.is-live) .os-journey-bar > div {
+  transform: scaleX(1);
+}
+
+/* The map itself. */
+.site .map-ground {
+  fill: #f4f4f5;
+}
+.site .map-block {
+  fill: #e6e6e9;
+}
+.site .map-water {
+  fill: none;
+  stroke: #cfe3f1;
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.site .map-park {
+  fill: #dcefe4;
+}
+.site .map-road {
+  stroke: #ffffff;
+  stroke-width: 18;
+}
+.site .map-route-ghost {
+  fill: none;
+  stroke: rgba(10, 10, 11, 0.14);
+  stroke-width: 5;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site .map-route {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site .map-place-ring {
+  fill: #ffffff;
+  stroke: rgba(10, 10, 11, 0.18);
+  stroke-width: 2;
+  transition: stroke 0.4s ease, fill 0.4s ease;
+}
+.site .map-place-dot {
+  fill: #c4c4c9;
+  transition: fill 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.site .map-place-label {
+  font-size: 19px;
+  font-weight: 700;
+  fill: var(--os-text-3);
+  transition: fill 0.4s ease;
+}
+.site .map-place.is-reached .map-place-ring {
+  stroke: var(--mint);
+}
+.site .map-place.is-reached .map-place-dot {
+  fill: var(--os-heading);
+  transform: scale(1.15);
+}
+.site .map-place.is-reached .map-place-label {
+  fill: var(--os-heading);
+}
+.site .map-place-end.is-reached .map-place-ring {
+  fill: #e9f6f0;
+}
+.site .map-place-end.is-reached .map-place-dot {
+  fill: var(--mint);
+}
+.site .map-marker-dot {
+  fill: var(--os-heading);
+  stroke: #ffffff;
+  stroke-width: 4;
+}
+.site .map-marker-pulse {
+  fill: rgba(14, 159, 110, 0.28);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: osPulse 1.8s ease-out infinite;
+}
+@keyframes osPulse {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site .os-settle,
+  .site .os-float,
+  .site .map-marker-pulse {
+    animation: none;
+  }
+  /* Nothing to scroll through if nothing moves: show the whole trip at once. */
+  .site .os-journey {
+    height: auto;
+  }
+  .site .os-journey-stage {
+    position: relative;
+    height: auto;
+    padding: 96px 0;
+  }
+  .site .os-journey-step {
+    opacity: 1;
+  }
+}
+
+/* =======================================================================
+   The living map behind the site (NetworkBackdrop)
+
+   A fixed canvas at z-index -1 inside `.site`, which is made its own stacking
+   context so the canvas paints above the body's white and beneath every piece
+   of content. Bands that used to be a solid off-white are now a translucent
+   one, so the map reads through them faintly; product shots, cards, the phone
+   and the dark slabs stay opaque, so nothing a visitor reads or clicks ever
+   has the map behind it at more than a whisper.
+   ======================================================================= */
+.site {
+  isolation: isolate;
+  --os-ground-2: rgba(244, 244, 246, 0.7);
+}
+.site .os-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* The network section has no background at all: it is a window onto the map. */
+.site .os-window {
+  background: transparent;
+}
+
+/* The top of a phone, fading out below. */
+.site .os-phone-top {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 780 / 1067;
+  border-radius: 46px 46px 0 0;
+  background: #0a0a0b;
+  padding: 11px 11px 0;
+  box-shadow: 0 40px 80px -30px rgba(10, 10, 11, 0.35);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+.site .os-phone-top::after {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 50%;
+  width: 30%;
+  height: 24px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #0a0a0b;
+}
+.site .os-phone-top-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 36px 36px 0 0;
+  background: #eef1f6;
+}
+.site .os-phone-top-screen > img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* The typing caret on the hero's last word. */
+.site .os-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.86em;
+  margin-left: 0.06em;
+  vertical-align: -0.06em;
+  background: currentColor;
+  animation: os-caret 1s steps(1) infinite;
+}
+@keyframes os-caret {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .os-caret { display: none; }
+}
+
+/* Questions on the landing page: a plain list that opens in place. */
+.site .os-faq summary::-webkit-details-marker { display: none; }
+.site .os-faq-mark { transition: transform 0.2s ease; }
+.site .os-faq[open] .os-faq-mark { transform: rotate(45deg); }

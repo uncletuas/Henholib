@@ -11,6 +11,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "Open the app", href: "/", app: true },
       { label: "Sign in", href: "/portal/login", app: true },
       { label: "Find a hospital", href: "/hospitals", app: true },
+      { label: "Loopital OS, for health organisations", href: "https://os.loopital.com", app: true },
     ],
   },
   {
@@ -50,7 +51,7 @@ export function Footer() {
               <span style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-0.02em" }}>Loopital</span>
             </span>
             <p style={{ color: "#8A8A93", fontSize: "14px", lineHeight: 1.8 }}>
-              One health record for every Nigerian: find care, book doctors, pay for treatment and carry your health history everywhere.
+              One health record for every patient, and Loopital OS, the system the facilities that care for them run on.
             </p>
           </div>
           {columns.map((c) => (
