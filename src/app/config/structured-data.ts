@@ -1,7 +1,7 @@
 // JSON-LD structured data for rich results. Kept in one place so the schema
 // stays consistent across pages.
 
-import { SITE_URL, OG_IMAGE, CONTACT_EMAIL, FOUNDER_SOCIALS } from "./site";
+import { SITE_URL, OG_IMAGE, CONTACT_EMAIL, FOUNDER_SOCIALS, COMPANY_SOCIALS } from "./site";
 
 export const organizationLd: Record<string, unknown> = {
   "@context": "https://schema.org",
@@ -13,7 +13,7 @@ export const organizationLd: Record<string, unknown> = {
   image: OG_IMAGE,
   email: CONTACT_EMAIL,
   description:
-    "Loopital is a Nigerian health technology company building one connected health record: patients find care, book doctors and pay for treatment, and hospitals run their front desk on the same network.",
+    "Loopital is a Nigerian technology company based in Port Harcourt. It makes Loopital OS, the hospital management system and healthcare ERP, the Loopital app for patients, Beacon for schools and Modus for facility management, and builds software, data and AI systems for other organisations.",
   // Where we operate. A knowledge-panel signal, and safe to state without a
   // published street address.
   areaServed: [
@@ -28,12 +28,39 @@ export const organizationLd: Record<string, unknown> = {
     "Patient engagement",
     "Health insurance and HMO administration",
     "Emergency response",
+    "Pharmacy management software",
+    "Laboratory information systems",
+    "School management software",
+    "Facility management software",
+    "Mobile app development",
+    "Website development",
+    "Game development",
+    "Data analytics and business intelligence",
+    "Artificial intelligence and automation",
   ],
-  sameAs: FOUNDER_SOCIALS.map((x) => x.href),
-  // No PostalAddress: the company does not publish a street address at the
-  // moment. Schema.org treats address as optional on an Organization, and a
-  // stale or partial one is worse for search than none — it is what gets shown
-  // in a knowledge panel and sent to maps.
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Port Harcourt",
+    addressRegion: "Rivers State",
+    addressCountry: "NG",
+  },
+  // The founder is a person in his own right, with his own profiles. They used to sit
+  // in this block's sameAs, which tells Google the company IS those profiles and muddles
+  // the two entities. The company's own profiles go in COMPANY_SOCIALS.
+  founder: {
+    "@type": "Person",
+    name: "Tuamene Bestgod",
+    url: `${SITE_URL}/tuamene.bestgod`,
+    sameAs: FOUNDER_SOCIALS.map((x) => x.href),
+  },
+  brand: [
+    { "@type": "Brand", name: "Loopital OS", url: "https://os.loopital.com" },
+    { "@type": "Brand", name: "Beacon", url: `${SITE_URL}/services/beacon` },
+    { "@type": "Brand", name: "Modus", url: `${SITE_URL}/services/modus` },
+  ],
+  ...(COMPANY_SOCIALS.length ? { sameAs: COMPANY_SOCIALS } : {}),
+  // The address is the city only: the company does not publish a street address,
+  // and a partial one is still a true one, which a wrong street would not be.
 };
 
 export const websiteLd: Record<string, unknown> = {
@@ -191,5 +218,24 @@ export function breadcrumbLd(trail: Array<{ name: string; path: string }>): Reco
       name: t.name,
       item: `${SITE_URL}${t.path}`,
     })),
+  };
+}
+
+/** One service on a page of its own, for /services/<slug>. */
+export function serviceLd(input: { name: string; description: string; path: string; serviceType: string }): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: input.name,
+    serviceType: input.serviceType,
+    description: input.description,
+    url: `${SITE_URL}${input.path}`,
+    provider: { "@type": "Organization", name: "Loopital", url: SITE_URL },
+    areaServed: [
+      { "@type": "City", name: "Port Harcourt" },
+      { "@type": "City", name: "Lagos" },
+      { "@type": "City", name: "Abuja" },
+      { "@type": "Country", name: "Nigeria" },
+    ],
   };
 }

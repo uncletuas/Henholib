@@ -26,6 +26,13 @@ export const FOUNDER_SOCIALS = [
   { network: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@btuamene" },
 ] as const;
 
+// The company's OWN profiles (LinkedIn company page, X, Facebook page, Crunchbase,
+// Google Business Profile, app store listings). These go in the Organization's
+// `sameAs`, which is how Google ties loopital.com to the rest of the company's
+// presence and builds a knowledge panel. Empty until the owner confirms the URLs:
+// a guessed profile is worse than none. The founder's own profiles are not these.
+export const COMPANY_SOCIALS: string[] = [];
+
 // The fundraiser, on Crowdr. One call site now — the end of the contribute
 // questionnaire, offered to people who have just finished it. It stays named
 // here rather than inlined there because it is the kind of URL that is easier

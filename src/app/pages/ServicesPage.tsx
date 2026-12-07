@@ -11,6 +11,10 @@ import {
   externalPlatforms,
 } from "../config/services";
 import { CONTACT_EMAIL } from "../config/site";
+import { servicePageById } from "../config/service-pages";
+
+/** The page of its own that each service now has. */
+const servicePath = (id: string) => `/services/${servicePageById(id)?.slug ?? ""}`;
 
 /**
  * The services page, laid out the way os.loopital.com is (December 2026).
@@ -51,10 +55,10 @@ export function ServicesPage() {
               </a>
               <div>
                 {servicesInGroup(g.id).map((s) => (
-                  <a key={s.id} href={`#${s.id}`} className="os-index os-row-link">
+                  <Link key={s.id} to={servicePath(s.id)} className="os-index os-row-link">
                     <span className="os-index-name">{s.name}</span>
                     <span className="os-arrow os-index-note">&rarr;</span>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </Reveal>
@@ -82,6 +86,9 @@ export function ServicesPage() {
                       {s.summary}
                     </p>
                     <p className="os-body mt-2 max-w-[60ch]">{s.detail}</p>
+                    <Link to={servicePath(s.id)} className="os-row-link mt-4 inline-flex items-center gap-2 text-[15px] font-semibold" style={{ color: "var(--os-heading)" }}>
+                      More on {s.name.toLowerCase()} <span aria-hidden className="os-arrow">&rarr;</span>
+                    </Link>
                   </div>
                 </Reveal>
               ))}

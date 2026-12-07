@@ -6,6 +6,7 @@ import { ContributePage } from "./pages/ContributePage";
 import { ServicesPage } from "./pages/ServicesPage";
 import { BeaconPage } from "./pages/services/BeaconPage";
 import { ModusPage } from "./pages/services/ModusPage";
+import { ServiceDetailPage } from "./pages/services/ServiceDetailPage";
 import { RefundPolicyPage } from "./pages/RefundPolicyPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
 import { InsightsPage } from "./pages/InsightsPage";
@@ -36,6 +37,9 @@ export const router = createBrowserRouter([
       { path: "services", Component: ServicesPage },
       { path: "services/beacon", Component: BeaconPage },
       { path: "services/modus", Component: ModusPage },
+      // One page per service (mobile apps, websites, games, AI...). Beacon and Modus
+      // above are matched first because a static segment outranks a parameter.
+      { path: "services/:slug", Component: ServiceDetailPage },
       // The old product pages are gone; anyone arriving on one lands in the app.
       // Beacon and Modus are the exception: they live on under /services now,
       // so their old URLs redirect rather than dumping the visitor at the app.

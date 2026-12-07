@@ -11,13 +11,17 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "Open the app", href: "/", app: true },
       { label: "Sign in", href: "/portal/login", app: true },
       { label: "Find a hospital", href: "/hospitals", app: true },
-      { label: "Loopital OS, for health organisations", href: "https://os.loopital.com", app: true },
+      { label: "Loopital OS, hospital management software", href: "https://os.loopital.com", app: true },
     ],
   },
   {
     title: "Services",
     links: [
       { label: "What we build", href: "/services" },
+      { label: "Mobile app development", href: "/services/mobile-app-development" },
+      { label: "Website development", href: "/services/website-development" },
+      { label: "Game development", href: "/services/game-development" },
+      { label: "AI and automation", href: "/services/artificial-intelligence" },
       { label: "Beacon, for schools", href: "/services/beacon" },
       { label: "Modus, for facilities", href: "/services/modus" },
     ],

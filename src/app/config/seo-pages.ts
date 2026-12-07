@@ -2,7 +2,8 @@
 // rendered once in RootLayout. The site root belongs to the Loopital app, which
 // carries its own metadata. Unknown paths (404s) default to noindex.
 
-import { organizationLd, breadcrumbLd, personLd, faqLd, serviceCatalogLd, softwareApplicationLd } from "./structured-data";
+import { organizationLd, breadcrumbLd, personLd, faqLd, serviceCatalogLd, serviceLd, softwareApplicationLd } from "./structured-data";
+import { servicePages } from "./service-pages";
 import { services, servicesFaq, platformById } from "./services";
 import { FOUNDER_IMAGE, FOUNDER_SOCIALS } from "./site";
 
@@ -173,6 +174,25 @@ export const pageSeo: Record<string, PageSeo> = {
     description: "The terms governing use of Loopital's website and app.",
   },
 };
+
+// The nine service pages, one entry each, from the same list the pages render.
+for (const p of servicePages) {
+  const path = `/services/${p.slug}`;
+  pageSeo[path] = {
+    title: p.searchTitle,
+    description: p.searchBody,
+    image: p.image,
+    jsonLd: [
+      serviceLd({ name: p.searchTitle, description: p.searchBody, path, serviceType: p.title.replace(/\.$/, "") }),
+      faqLd(p.faq),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: p.searchTitle, path },
+      ]),
+    ],
+  };
+}
 
 const NOT_FOUND: PageSeo = {
   title: "Page not found",

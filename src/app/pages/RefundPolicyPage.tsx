@@ -33,7 +33,7 @@ const sections: Section[] = [
     title: "What this covers",
     body: [
       "This policy applies to everything you can pay Loopital Limited for directly, including care payments, wallet top-ups and plans bought in the Loopital app. Payments are processed by Paystack and charged in Nigerian naira.",
-      "Where you have signed a separate written agreement with us — as hospitals and other institutions on Loopital normally do — that agreement governs, and this policy fills any gap it leaves silent.",
+      "Where you have signed a separate written agreement with us, as hospitals and other institutions on Loopital normally do, that agreement governs, and this policy fills any gap it leaves silent.",
       "Nothing here takes away rights you have under the Federal Competition and Consumer Protection Act 2018 or any other Nigerian law.",
     ],
   },
@@ -64,7 +64,7 @@ const sections: Section[] = [
   {
     title: "What we do not refund",
     body: [
-      "Time on a subscription month you chose to cancel partway through. Fees a bank or card issuer charges you, which never reach us. And onboarding, migration or training work under an enterprise agreement once that work has started — though we will always talk about what is fair if something has gone wrong.",
+      "Time on a subscription month you chose to cancel partway through. Fees a bank or card issuer charges you, which never reach us. And onboarding, migration or training work under an enterprise agreement once that work has started, though we will always talk about what is fair if something has gone wrong.",
     ],
   },
   {
@@ -78,7 +78,7 @@ const sections: Section[] = [
   {
     title: "How the money comes back",
     body: [
-      "Refunds go back to the card or account you paid from. We cannot send a refund somewhere else — Paystack returns it along the path it came.",
+      "Refunds go back to the card or account you paid from. We cannot send a refund somewhere else: Paystack returns it along the path it came.",
       "Once we approve a refund, it usually reaches you within 5 to 10 business days. The delay after that point is with the banks, not with us, but if it has been longer than that, chase us and we will chase Paystack.",
     ],
   },
@@ -121,7 +121,7 @@ export function RefundPolicyPage() {
           <p style={{ color: colors.textSecondary, fontSize: "17px", lineHeight: 1.8 }}>
             We would rather refund you than keep money you feel you should not
             have paid. This page says exactly when we do that, how long it takes,
-            and the few cases where we cannot — so you can settle the question
+            and the few cases where we cannot, so you can settle the question
             without having to ask anyone.
           </p>
 

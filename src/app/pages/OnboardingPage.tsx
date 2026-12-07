@@ -85,7 +85,7 @@ function Shell({ children, step }: { children: React.ReactNode; step: 1 | 2 | 3 
                   {done ? <Check size={13} /> : n}
                 </span>
                 <span style={{ color: now ? INK : "#8A8C93", fontWeight: now ? 600 : 400 }}>{label}</span>
-                {i < 2 && <span style={{ color: LINE, margin: "0 4px" }}>—</span>}
+                {i < 2 && <span style={{ color: LINE, margin: "0 4px" }}>&middot;</span>}
               </div>
             );
           })}
