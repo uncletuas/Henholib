@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FFFFFF" />
 
-    <title>Loopital — One health record for every Nigerian</title>
+    <title>Loopital: one health record for every Nigerian</title>
     <meta
       name="description"
       content="Loopital is a Nigerian health technology company: find hospitals, book doctors, pay for care and carry your health record everywhere."
     />
-    <meta name="robots" content="index, follow" />
+    <!-- This file is only ever served for an address the company site does not have (the
+         site root belongs to the Loopital app, and every company page is prerendered with
+         its own robots tag), so it must not be indexed: otherwise every mistyped address is
+         a duplicate of a real page in Google's eyes. -->
+    <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="https://loopital.com/" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -19,7 +23,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Loopital" />
-    <meta property="og:title" content="Loopital — One health record for every Nigerian" />
+    <meta property="og:title" content="Loopital: one health record for every Nigerian" />
     <meta
       property="og:description"
       content="Loopital is a Nigerian health technology company: find hospitals, book doctors, pay for care and carry your health record everywhere."
@@ -29,7 +33,7 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Loopital — One health record for every Nigerian" />
+    <meta name="twitter:title" content="Loopital: one health record for every Nigerian" />
     <meta
       name="twitter:description"
       content="Loopital is a Nigerian health technology company: find hospitals, book doctors, pay for care and carry your health record everywhere."
