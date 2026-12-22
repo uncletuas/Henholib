@@ -47,7 +47,7 @@ export const servicePages: ServicePage[] = [
       "Loopital designs and builds iOS and Android apps in Nigeria, from Port Harcourt for clients in Lagos, Abuja and abroad. Design, API, store release and support.",
     title: "Mobile app development in Nigeria.",
     lede: "iOS and Android apps that people keep on the home screen, built by the team that ships the Loopital app.",
-    image: "/media/henholib-home.jpg",
+    image: "/media/loopital-app-home.jpg",
     imageAlt: "The home screen of the Loopital app on a phone",
     intro: [
       "We design, build and release mobile apps for iOS and Android, with the server and the admin dashboard behind them. We are a Nigerian team based in Port Harcourt, and we build for organisations in Lagos, Abuja, across Nigeria and abroad.",
