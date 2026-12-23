@@ -12,6 +12,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: "Sign in", href: "/portal/login", app: true },
       { label: "Find a hospital", href: "/hospitals", app: true },
       { label: "Loopital OS, hospital management software", href: "https://os.loopital.com", app: true },
+      { label: "Download Loopital OS for Windows and Android", href: "https://os.loopital.com/download", app: true },
     ],
   },
   {
