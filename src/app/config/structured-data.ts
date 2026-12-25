@@ -1,7 +1,7 @@
 // JSON-LD structured data for rich results. Kept in one place so the schema
 // stays consistent across pages.
 
-import { SITE_URL, OG_IMAGE, CONTACT_EMAIL, FOUNDER_SOCIALS, COMPANY_SOCIALS } from "./site";
+import { SITE_URL, OG_IMAGE, CONTACT_EMAIL, COMPANY_SOCIALS } from "./site";
 
 export const organizationLd: Record<string, unknown> = {
   "@context": "https://schema.org",
@@ -43,15 +43,6 @@ export const organizationLd: Record<string, unknown> = {
     addressLocality: "Port Harcourt",
     addressRegion: "Rivers State",
     addressCountry: "NG",
-  },
-  // The founder is a person in his own right, with his own profiles. They used to sit
-  // in this block's sameAs, which tells Google the company IS those profiles and muddles
-  // the two entities. The company's own profiles go in COMPANY_SOCIALS.
-  founder: {
-    "@type": "Person",
-    name: "Tuamene Bestgod",
-    url: `${SITE_URL}/tuamene.bestgod`,
-    sameAs: FOUNDER_SOCIALS.map((x) => x.href),
   },
   brand: [
     { "@type": "Brand", name: "Loopital OS", url: "https://os.loopital.com" },

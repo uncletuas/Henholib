@@ -2,10 +2,10 @@
 // rendered once in RootLayout. The site root belongs to the Loopital app, which
 // carries its own metadata. Unknown paths (404s) default to noindex.
 
-import { organizationLd, breadcrumbLd, personLd, faqLd, serviceCatalogLd, serviceLd, softwareApplicationLd } from "./structured-data";
+import { organizationLd, breadcrumbLd, faqLd, serviceCatalogLd, serviceLd, softwareApplicationLd } from "./structured-data";
 import { servicePages } from "./service-pages";
 import { services, servicesFaq, platformById } from "./services";
-import { FOUNDER_IMAGE, FOUNDER_SOCIALS } from "./site";
+import { FOUNDER_IMAGE } from "./site";
 
 export interface PageSeo {
   title: string;
@@ -134,29 +134,17 @@ export const pageSeo: Record<string, PageSeo> = {
     description:
       "Talk to the Loopital team about bringing your facility onto Loopital OS, a software project, partnerships, support or press. We reply within one business day.",
   },
+  // The founder's own page. Reachable by link, kept out of search on the owner's
+  // call (2026-12-25): it was outranking the company for the brand name. noindex,
+  // no Person schema, and nothing on the site's structured data points at it any
+  // more. It stays crawlable (no robots.txt Disallow) so Google can read the noindex.
   "/tuamene.bestgod": {
-    title: "Tuamene Bestgod, Founder & CEO of Loopital",
+    title: "Tuamene Bestgod",
     description:
-      "Tuamene Bestgod is the founder and CEO of Loopital, building Loopital, connecting Nigeria's hospitals with a single patient health identity. Speaker, volunteer, and advocate for impact.",
+      "Tuamene Bestgod, founder of Loopital. Speaker and volunteer across innovation, education, climate and healthcare in Rivers State, Nigeria.",
     image: FOUNDER_IMAGE,
-    jsonLd: [
-      personLd({
-        name: "Tuamene Bestgod",
-        jobTitle: "Founder & CEO of Loopital",
-        path: "/tuamene.bestgod",
-        image: FOUNDER_IMAGE,
-        description:
-          "Founder and CEO of Loopital, a health technology company connecting hospitals and giving every patient a single health identity. Public speaker and volunteer across innovation, education, environment, climate, and healthcare.",
-        alumniOf: "Rivers State University",
-        homeLocation: "Rivers State, Nigeria",
-        knowsAbout: ["Artificial Intelligence", "Software Engineering", "Healthcare Technology", "Leadership", "Public Policy", "Innovation"],
-        sameAs: FOUNDER_SOCIALS.map((s) => s.href),
-      }),
-      breadcrumbLd([
-        { name: "Home", path: "/" },
-        { name: "Tuamene Bestgod", path: "/tuamene.bestgod" },
-      ]),
-    ],
+    noindex: true,
+    nofollow: true,
   },
   // The team onboarding portal. Internal, behind a login, and holding NDAs and
   // payroll data — indexing it would put a door to that in search results.
