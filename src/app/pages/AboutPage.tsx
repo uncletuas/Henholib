@@ -19,8 +19,8 @@ const MAKE = [
   {
     title: "The Loopital app",
     who: "For patients",
-    body: "Find care near you, ask Doc, book and pay, and carry one health record from facility to facility.",
-    points: ["Doc, the health assistant", "Verified facilities near you", "One Loopital ID and record"],
+    body: "Find care near you, ask Tina, book and pay, and carry one health record from facility to facility.",
+    points: ["Tina, the health assistant", "Verified facilities near you", "One Loopital ID and record"],
     href: "/",
     app: true,
     go: "Open the app",
