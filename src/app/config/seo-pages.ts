@@ -5,7 +5,6 @@
 import { organizationLd, breadcrumbLd, faqLd, serviceCatalogLd, serviceLd, softwareApplicationLd } from "./structured-data";
 import { servicePages } from "./service-pages";
 import { services, servicesFaq, platformById } from "./services";
-import { FOUNDER_IMAGE } from "./site";
 
 export interface PageSeo {
   title: string;
@@ -133,18 +132,6 @@ export const pageSeo: Record<string, PageSeo> = {
     title: "Contact Loopital",
     description:
       "Talk to the Loopital team about bringing your facility onto Loopital OS, a software project, partnerships, support or press. We reply within one business day.",
-  },
-  // The founder's own page. Reachable by link, kept out of search on the owner's
-  // call (2026-12-25): it was outranking the company for the brand name. noindex,
-  // no Person schema, and nothing on the site's structured data points at it any
-  // more. It stays crawlable (no robots.txt Disallow) so Google can read the noindex.
-  "/tuamene.bestgod": {
-    title: "Tuamene Bestgod",
-    description:
-      "Tuamene Bestgod, founder of Loopital. Speaker and volunteer across innovation, education, climate and healthcare in Rivers State, Nigeria.",
-    image: FOUNDER_IMAGE,
-    noindex: true,
-    nofollow: true,
   },
   // The team onboarding portal. Internal, behind a login, and holding NDAs and
   // payroll data — indexing it would put a door to that in search results.

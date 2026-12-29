@@ -146,7 +146,7 @@ function serveDist() {
     const file = normalize(join(DIST, path));
     let target = join(DIST, 'index.html');
     // A real file is served as itself. Anything else is a route, including one with a
-    // dot in it such as /tuamene.bestgod, except under the asset folders, where a
+    // dot in it, except under the asset folders, where a
     // missing file is a genuine 404.
     if (file.startsWith(normalize(DIST)) && extname(file)) {
       const found = await stat(file).then((s) => s.isFile(), () => false);

@@ -12,7 +12,6 @@ import { OnboardingPage } from "./pages/OnboardingPage";
 import { InsightsPage } from "./pages/InsightsPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { TermsPage } from "./pages/TermsPage";
-import { FounderPage } from "./pages/FounderPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 /**
@@ -57,7 +56,6 @@ export const router = createBrowserRouter([
       { path: "refund-policy", Component: RefundPolicyPage },
       // Internal. Noindex in seo-pages.
       { path: "onboarding", Component: OnboardingPage },
-      { path: "tuamene.bestgod", Component: FounderPage },
       { path: "payment/callback", loader: () => redirect("/contact") },
       { path: "*", Component: NotFoundPage },
     ],

@@ -12,25 +12,11 @@ export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || "/hub"
 ).replace(/\/$/, "");
 
-// Founder portrait, used on the founder profile page
-// blocks. Swap this single constant (and the file in /public) to change it
-// everywhere.
-export const FOUNDER_IMAGE = "/tuamene.jpg";
-
-// Founder social profiles (order defines display order).
-export const FOUNDER_SOCIALS = [
-  { network: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/tuamene-bestgod" },
-  { network: "x", label: "X", href: "https://x.com/BTuamene" },
-  { network: "instagram", label: "Instagram", href: "https://www.instagram.com/btuamene" },
-  { network: "facebook", label: "Facebook", href: "https://facebook.com/bestgod.tuamene" },
-  { network: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@btuamene" },
-] as const;
-
 // The company's OWN profiles (LinkedIn company page, X, Facebook page, Crunchbase,
 // Google Business Profile, app store listings). These go in the Organization's
 // `sameAs`, which is how Google ties loopital.com to the rest of the company's
 // presence and builds a knowledge panel. Empty until the owner confirms the URLs:
-// a guessed profile is worse than none. The founder's own profiles are not these.
+// a guessed profile is worse than none.
 export const COMPANY_SOCIALS: string[] = [];
 
 // The fundraiser, on Crowdr. One call site now — the end of the contribute
