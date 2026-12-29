@@ -4,6 +4,7 @@ import { colors } from "../lib/brand";
 import type { FormEvent } from "react";
 import { motion } from "motion/react";
 import { contactApi } from "../lib/api";
+import { leaveDetails, NOTICE } from "../lib/journey";
 import { PageHero } from "../components/os/Layout";
 
 /** The topics the form offers, and the values ?topic= can name. */
@@ -37,7 +38,7 @@ export function ContactPage() {
   const [params] = useSearchParams();
   const presetSubject = TOPIC_SLUGS[(params.get("topic") ?? "").toLowerCase()] ?? "";
 
-  const [form, setForm] = useState({ name: "", email: "", subject: presetSubject, message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: presetSubject, message: "" });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,7 +48,9 @@ export function ContactPage() {
     setLoading(true);
     setError(null);
     try {
-      await contactApi.send({ ...form, subject: form.subject || "General" });
+      const { phone, ...rest } = form;
+      await contactApi.send({ ...rest, subject: form.subject || "General", message: phone.trim() ? `${form.message}\n\nPhone: ${phone.trim()}` : form.message });
+      leaveDetails({ name: form.name, email: form.email, phone, about: form.subject && form.subject !== "Other" ? form.subject.toLowerCase() : "your message to us" });
       setSent(true);
     } catch {
       setError("Couldn't send right now. Please email us at info@loopital.com.");
@@ -140,6 +143,11 @@ export function ContactPage() {
                           <label style={{ fontSize: "13px", fontWeight: 500, color: colors.textSecondary }}>Email address</label>
                           <input type="email" required placeholder="jane@company.com" value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))} style={inputStyle} onFocus={e => { (e.target as HTMLInputElement).style.borderColor = colors.heading; }} onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(0,0,0,0.1)"; }} />
                         </div>
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <label style={{ fontSize: "13px", fontWeight: 500, color: colors.textSecondary }}>Phone (optional)</label>
+                        <input type="tel" autoComplete="tel" placeholder="0803 000 0000" value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))} style={inputStyle} onFocus={e => { (e.target as HTMLInputElement).style.borderColor = colors.heading; }} onBlur={e => { (e.target as HTMLInputElement).style.borderColor = "rgba(0,0,0,0.1)"; }} />
+                        <p style={{ fontSize: "12.5px", color: colors.textTertiary }}>{NOTICE}</p>
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label style={{ fontSize: "13px", fontWeight: 500, color: colors.textSecondary }}>Subject</label>

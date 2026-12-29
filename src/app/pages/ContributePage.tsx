@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Check, User } from "lucide-react";
 import { colors } from "../lib/brand";
 import { contributeApi } from "../lib/api";
+import { leaveDetails, NOTICE } from "../lib/journey";
 import { DONATE_URL } from "../config/site";
 import {
   INDIVIDUAL_STEPS,
@@ -320,6 +321,7 @@ export function ContributePage() {
         answers,
         attribution: attribution(),
       });
+      leaveDetails({ name: String(answers.name ?? ""), email: String(answers.email ?? ""), phone: String(answers.phone ?? ""), organisation: String(answers.organisation ?? ""), about: "working with Loopital" });
       track("contribute_submitted", { path });
       try {
         localStorage.removeItem(STORAGE_KEY);
@@ -518,8 +520,7 @@ export function ContributePage() {
             </label>
             {errors.consent && <p style={{ color: "#C2410C", fontSize: "13.5px" }}>{errors.consent}</p>}
             <p style={{ fontSize: "13.5px", color: colors.textTertiary, lineHeight: 1.6 }}>
-              We'll only use this to improve Loopital and reach out about next
-              steps. Read our <Link to="/privacy" style={{ textDecoration: "underline" }}>Privacy Policy</Link>.
+              {NOTICE} Read our <Link to="/privacy" style={{ textDecoration: "underline" }}>Privacy Policy</Link>.
             </p>
             {failure && <p style={{ color: "#C2410C", fontSize: "14px" }}>{failure}</p>}
           </div>
