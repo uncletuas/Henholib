@@ -1,0 +1,47 @@
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router";
+import { CHOICE_CHANGED, adChoice, pageSeen, setAdChoice } from "../lib/adPixel";
+
+// Every company page is public. The Loopital app at the same address asks the same question,
+// and an answer given there counts here.
+const isPublic = () => true;
+
+/** Asks once, then counts visits from our adverts if the answer was yes. */
+export function AdPixel() {
+  const { pathname } = useLocation();
+  const [ask, setAsk] = useState(false);
+
+  useEffect(() => {
+    const run = () => {
+      // Not while the build is photographing the page, or the question ends up in its HTML.
+      setAsk(adChoice() === null && !navigator.webdriver);
+      pageSeen(isPublic);
+    };
+    run();
+    window.addEventListener(CHOICE_CHANGED, run);
+    return () => window.removeEventListener(CHOICE_CHANGED, run);
+  }, [pathname]);
+
+  if (!ask) return null;
+  return (
+    <div
+      role="region"
+      aria-label="Advert cookies"
+      className="fixed inset-x-3 bottom-3 z-[90] p-4 sm:right-auto sm:w-[360px]"
+      style={{ background: "#FFFFFF", border: "1px solid var(--os-hairline, #E5E7EB)", boxShadow: "0 12px 40px rgba(0,0,0,0.16)" }}
+    >
+      <p className="text-[14px] leading-snug" style={{ color: "var(--os-heading)" }}>
+        May we use Meta cookies to see which of our adverts work? Never on pages with health information.{" "}
+        <a href="/legal/cookies" className="font-semibold underline">Cookie policy</a>
+      </p>
+      <div className="mt-3 flex gap-2">
+        <button type="button" className="flex-1 px-4 py-2.5 text-[14px] font-semibold text-white" style={{ background: "#0B0B0C" }} onClick={() => setAdChoice("yes")}>
+          Allow
+        </button>
+        <button type="button" className="flex-1 px-4 py-2.5 text-[14px] font-semibold" style={{ border: "1px solid var(--os-hairline, #E5E7EB)", color: "var(--os-heading)" }} onClick={() => setAdChoice("no")}>
+          No thanks
+        </button>
+      </div>
+    </div>
+  );
+}
