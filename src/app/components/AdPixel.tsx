@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
-import { CHOICE_CHANGED, adChoice, pageSeen, setAdChoice } from "../lib/adPixel";
+import { CHOICE_CHANGED, adChoice, pageSeen, setAdChoice, showPixel } from "../lib/adPixel";
 
 // Every company page is public. The Loopital app at the same address asks the same question,
 // and an answer given there counts here.
 const isPublic = () => true;
+const PIXEL = "2021343328774034";
 
 /** Asks once, then counts visits from our adverts if the answer was yes. */
 export function AdPixel() {
@@ -14,8 +15,10 @@ export function AdPixel() {
   useEffect(() => {
     const run = () => {
       // Not while the build is photographing the page, or the question ends up in its HTML.
-      setAsk(adChoice() === null && !navigator.webdriver);
-      pageSeen(isPublic);
+      if (navigator.webdriver) return;
+      setAsk(adChoice() === null);
+      showPixel(PIXEL, isPublic);
+      pageSeen(PIXEL, isPublic);
     };
     run();
     window.addEventListener(CHOICE_CHANGED, run);

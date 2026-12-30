@@ -10,10 +10,10 @@
  * Meta's own habits of following every page change and reading buttons and forms are
  * switched off, so once loaded it still says nothing about pages we have not chosen.
  *
- * This file is the same in hms-web, users-web and the company site. Keep them in step.
+ * This file is the same in hms-web, users-web and the company site, and all three use one
+ * pixel, named in AdPixel.tsx. Keep them in step.
  */
 
-const PIXEL = "1496490595343469";
 const CHOICE = "loopital_ads";
 export const CHOICE_CHANGED = "loopital-ads-choice";
 
@@ -38,6 +38,7 @@ export function setAdChoice(v: "yes" | "no"): void {
     const host = location.hostname.split(".").slice(-2).join(".");
     for (const name of ["_fbp", "_fbc"]) for (const domain of ["", `; domain=.${host}`]) document.cookie = `${name}=; path=/; max-age=0${domain}`;
   }
+  consent(v === "yes");
   window.dispatchEvent(new Event(CHOICE_CHANGED));
 }
 
@@ -53,12 +54,46 @@ export function mayTell(address: string, isPublic: (path: string) => boolean): b
   }
 }
 
-/** Tell Meta this page was seen. Does nothing unless they said yes and the page is one we chose. */
-export function pageSeen(isPublic: (path: string) => boolean): void {
-  if (adChoice() !== "yes" || !mayTell(location.href, isPublic)) return;
+/** Both this page and the one it was opened from, since Meta is sent the two together. */
+function clear(isPublic: (path: string) => boolean): boolean {
+  if (!mayTell(location.href, isPublic)) return false;
   const before = document.referrer;
-  if (before && new URL(before).host === location.host && !mayTell(before, isPublic)) return;
+  return !before || new URL(before).host !== location.host || mayTell(before, isPublic);
+}
 
+/**
+ * Put the pixel on the page, saying nothing. Meta's own switch holds every cookie and event
+ * back until consent is granted, and lets their setup tools see that the pixel is there.
+ */
+export function showPixel(pixel: string, isPublic: (path: string) => boolean): void {
+  if (adChoice() !== "no" && clear(isPublic)) start(pixel);
+}
+
+/** Tell Meta this page was seen. Does nothing unless they said yes and the page is one we chose. */
+export function pageSeen(pixel: string, isPublic: (path: string) => boolean): void {
+  if (adChoice() !== "yes" || !clear(isPublic)) return;
+  const fbq = start(pixel);
+  fbq("track", "PageView");
+  for (const what of waiting.splice(0)) fbq("track", "CompleteRegistration", { content_name: what });
+}
+
+/** Finished before they answered the question. Sent if the answer is yes, forgotten if not. */
+const waiting: string[] = [];
+
+/**
+ * A registration went through. Only the kind of registration is sent: never a name, a
+ * contact or a facility. One of Tina's links may have brought them here with a private code
+ * in the address; the form is finished, so the code is dropped before anything is said.
+ */
+export function registered(pixel: string, what: "facility" | "claim" | "doctor", isPublic: (path: string) => boolean): void {
+  const choice = adChoice();
+  if (choice === "no") return;
+  if (location.search && !mayTell(location.href, isPublic)) history.replaceState(history.state, "", location.pathname);
+  if (choice === null) return void waiting.push(what);
+  if (clear(isPublic)) start(pixel)("track", "CompleteRegistration", { content_name: what });
+}
+
+function start(pixel: string): (...args: unknown[]) => void {
   const w = window as any;
   if (!w.fbq) {
     const n: any = (w.fbq = (...args: unknown[]) => (n.callMethod ? n.callMethod(...args) : n.queue.push(args)));
@@ -72,8 +107,22 @@ export function pageSeen(isPublic: (path: string) => boolean): void {
     s.async = true;
     s.src = "https://connect.facebook.net/en_US/fbevents.js";
     document.head.appendChild(s);
-    w.fbq("set", "autoConfig", false, PIXEL);
-    w.fbq("init", PIXEL);
+    w.fbq("set", "autoConfig", false, pixel);
+    w.fbq("init", pixel);
+    consent(adChoice() === "yes");
   }
-  w.fbq("track", "PageView");
+  return w.fbq;
+}
+
+/**
+ * Meta's library arrives a moment after the page. Until it does, calls wait in a queue, and
+ * the library stops reading that queue at the first "revoke", even with a "grant" behind it.
+ * So the queue is kept to one answer: a "revoke" at the front, or none at all.
+ */
+export function consent(yes: boolean): void {
+  const fbq = (window as any).fbq;
+  if (!fbq) return;
+  if (fbq.callMethod) return void fbq("consent", yes ? "grant" : "revoke");
+  const kept = fbq.queue.filter((c: unknown[]) => c[0] !== "consent" && (yes || c[0] !== "track"));
+  fbq.queue.splice(0, fbq.queue.length, ...(yes ? [] : [["consent", "revoke"]]), ...kept);
 }
