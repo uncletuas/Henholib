@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { AdPixel } from "../components/AdPixel";
+import { NotifyVisitors } from "../components/NotifyVisitors";
 import { ScrollToTop } from "../components/ScrollToTop";
 import { Seo } from "../components/Seo";
 import { NetworkBackdrop } from "../components/os/NetworkBackdrop";
@@ -29,6 +30,7 @@ export function RootLayout() {
       </main>
       <Footer />
       <AdPixel />
+      <NotifyVisitors />
     </div>
   );
 }
