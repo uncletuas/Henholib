@@ -21,7 +21,7 @@ export function NotifyVisitors() {
     void linkDevice("app", null);
     const look = async () => {
       if (over || !mayAsk()) return;
-      if (document.hidden || document.querySelector('[aria-label="Advert cookies"],[role="dialog"]')) return void (t = setTimeout(look, 4_000));
+      if (document.hidden || document.querySelector('[aria-label="Cookies"],[role="dialog"]')) return void (t = setTimeout(look, 4_000));
       if ((await pushKey()) && !over) setShow(true);
     };
     t = setTimeout(look, 15_000);

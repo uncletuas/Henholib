@@ -1,6 +1,7 @@
 /**
  * The Meta Pixel, with the two rules this company needs it to follow.
  *
+ *  0. One answer covers every Loopital site, so it is kept in a cookie they all read.
  *  1. Only after somebody says yes. Our cookie policy promises to ask, and Nigerian data
  *     protection law expects it.
  *  2. Only on public pages, with a plain address. Meta is sent the address of the page and
@@ -15,26 +16,53 @@
  */
 
 const CHOICE = "loopital_ads";
+/** Which advert brought them, for a sign-up that comes days later. See lib/journey.ts in the apps. */
+export const FROM = "loopital_from";
 export const CHOICE_CHANGED = "loopital-ads-choice";
 
 export type AdChoice = "yes" | "no" | null;
 
-export function adChoice(): AdChoice {
+/** Half a year, then we ask again. */
+const CHOICE_DAYS = 180;
+
+/** Every address under loopital.com shares it. Anywhere else, only this one. */
+const shared = () => (/(^|\.)loopital\.com$/.test(location.hostname) ? "; domain=.loopital.com" : "");
+
+export function getCookie(name: string): string | null {
+  const hit = document.cookie.split("; ").find((c) => c.startsWith(`${name}=`));
   try {
-    const v = localStorage.getItem(CHOICE);
-    return v === "yes" || v === "no" ? v : null;
+    return hit ? decodeURIComponent(hit.slice(name.length + 1)) : null;
   } catch {
-    return "no"; // nowhere to remember an answer, so do not keep asking
+    return null;
   }
 }
 
-export function setAdChoice(v: "yes" | "no"): void {
+export function putCookie(name: string, value: string, days: number): void {
+  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${days * 86_400}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}${shared()}`;
+}
+
+export function adChoice(): AdChoice {
+  const v = getCookie(CHOICE);
+  if (v === "yes" || v === "no") return v;
+  if (!navigator.cookieEnabled) return "no"; // nowhere to remember an answer, so do not keep asking
   try {
-    localStorage.setItem(CHOICE, v);
+    // Where the answer was kept before every site shared it.
+    const old = localStorage.getItem(CHOICE);
+    if (old === "yes" || old === "no") {
+      putCookie(CHOICE, old, CHOICE_DAYS);
+      localStorage.removeItem(CHOICE);
+      return old;
+    }
   } catch {
     /* private window */
   }
+  return null;
+}
+
+export function setAdChoice(v: "yes" | "no"): void {
+  putCookie(CHOICE, v, CHOICE_DAYS);
   if (v === "no") {
+    putCookie(FROM, "", 0);
     const host = location.hostname.split(".").slice(-2).join(".");
     for (const name of ["_fbp", "_fbc"]) for (const domain of ["", `; domain=.${host}`]) document.cookie = `${name}=; path=/; max-age=0${domain}`;
   }
